@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>Cross.Messaging</id>
@@ -26,74 +26,74 @@ Breaking (2.4.1 → 2.5.0): https://github.com/denis-peshkov/Cross.Messaging/blo
 ]]></releaseNotes>
     <dependencies>
       <group targetFramework="netstandard2.1">
-        <dependency id="MailKit" version="4.16.0" />
-        <dependency id="Microsoft.AspNetCore.Http.Abstractions" version="2.3.0" />
+        <dependency id="MailKit" version="4.18.2" />
+        <dependency id="Microsoft.AspNetCore.Http.Abstractions" version="2.3.15" />
         <dependency id="Microsoft.Extensions.Configuration" version="8.0.0" />
         <dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="8.0.2" />
         <dependency id="Microsoft.Extensions.Http" version="8.0.1" />
         <dependency id="Microsoft.Extensions.Logging.Abstractions" version="8.0.3" />
         <dependency id="Microsoft.Extensions.Options" version="8.0.2" />
         <dependency id="Microsoft.Extensions.Options.ConfigurationExtensions" version="8.0.0" />
-        <dependency id="System.Text.Json" version="8.0.5" />
+        <dependency id="System.Text.Json" version="8.0.6" />
       </group>
       <group targetFramework="net6.0">
-        <dependency id="MailKit" version="4.16.0" />
-        <dependency id="Microsoft.AspNetCore.Http.Abstractions" version="2.3.0" />
+        <dependency id="MailKit" version="4.18.2" />
+        <dependency id="Microsoft.AspNetCore.Http.Abstractions" version="2.3.15" />
         <dependency id="Microsoft.Extensions.Configuration" version="8.0.0" />
         <dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="8.0.2" />
         <dependency id="Microsoft.Extensions.Http" version="8.0.1" />
         <dependency id="Microsoft.Extensions.Logging.Abstractions" version="8.0.3" />
         <dependency id="Microsoft.Extensions.Options" version="8.0.2" />
         <dependency id="Microsoft.Extensions.Options.ConfigurationExtensions" version="8.0.0" />
-        <dependency id="System.Text.Json" version="8.0.5" />
+        <dependency id="System.Text.Json" version="8.0.6" />
       </group>
       <group targetFramework="net7.0">
-        <dependency id="MailKit" version="4.16.0" />
-        <dependency id="Microsoft.AspNetCore.Http.Abstractions" version="2.3.0" />
+        <dependency id="MailKit" version="4.18.2" />
+        <dependency id="Microsoft.AspNetCore.Http.Abstractions" version="2.3.15" />
         <dependency id="Microsoft.Extensions.Configuration" version="8.0.0" />
         <dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="8.0.2" />
         <dependency id="Microsoft.Extensions.Http" version="8.0.1" />
         <dependency id="Microsoft.Extensions.Logging.Abstractions" version="8.0.3" />
         <dependency id="Microsoft.Extensions.Options" version="8.0.2" />
         <dependency id="Microsoft.Extensions.Options.ConfigurationExtensions" version="8.0.0" />
-        <dependency id="System.Text.Json" version="8.0.5" />
+        <dependency id="System.Text.Json" version="8.0.6" />
       </group>
       <group targetFramework="net8.0">
-        <dependency id="MailKit" version="4.16.0" />
-        <dependency id="Microsoft.AspNetCore.Http.Abstractions" version="2.3.0" />
+        <dependency id="MailKit" version="4.18.2" />
+        <dependency id="Microsoft.AspNetCore.Http.Abstractions" version="2.3.15" />
         <dependency id="Microsoft.Extensions.Configuration" version="8.0.0" />
         <dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="8.0.2" />
         <dependency id="Microsoft.Extensions.Http" version="8.0.1" />
         <dependency id="Microsoft.Extensions.Logging.Abstractions" version="8.0.3" />
         <dependency id="Microsoft.Extensions.Options" version="8.0.2" />
         <dependency id="Microsoft.Extensions.Options.ConfigurationExtensions" version="8.0.0" />
-        <dependency id="System.Text.Json" version="8.0.5" />
+        <dependency id="System.Text.Json" version="8.0.6" />
       </group>
       <group targetFramework="net9.0">
-        <dependency id="MailKit" version="4.16.0" />
-        <dependency id="Microsoft.AspNetCore.Http.Abstractions" version="2.3.0" />
-        <dependency id="Microsoft.Extensions.Configuration" version="9.0.15" />
-        <dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="9.0.15" />
-        <dependency id="Microsoft.Extensions.Http" version="9.0.15" />
-        <dependency id="Microsoft.Extensions.Logging.Abstractions" version="9.0.15" />
-        <dependency id="Microsoft.Extensions.Options" version="9.0.15" />
-        <dependency id="Microsoft.Extensions.Options.ConfigurationExtensions" version="9.0.15" />
-        <dependency id="System.Text.Json" version="9.0.15" />
+        <dependency id="MailKit" version="4.18.2" />
+        <dependency id="Microsoft.AspNetCore.Http.Abstractions" version="2.3.15" />
+        <dependency id="Microsoft.Extensions.Configuration" version="9.0.23" />
+        <dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="9.0.23" />
+        <dependency id="Microsoft.Extensions.Http" version="9.0.23" />
+        <dependency id="Microsoft.Extensions.Logging.Abstractions" version="9.0.23" />
+        <dependency id="Microsoft.Extensions.Options" version="9.0.23" />
+        <dependency id="Microsoft.Extensions.Options.ConfigurationExtensions" version="9.0.23" />
+        <dependency id="System.Text.Json" version="9.0.23" />
       </group>
       <group targetFramework="net10.0">
-        <dependency id="MailKit" version="4.16.0" />
-        <dependency id="Microsoft.AspNetCore.Http.Abstractions" version="2.3.0" />
-        <dependency id="Microsoft.Extensions.Configuration" version="10.0.7" />
-        <dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="10.0.7" />
-        <dependency id="Microsoft.Extensions.Http" version="10.0.7" />
-        <dependency id="Microsoft.Extensions.Logging.Abstractions" version="10.0.7" />
-        <dependency id="Microsoft.Extensions.Options" version="10.0.7" />
-        <dependency id="Microsoft.Extensions.Options.ConfigurationExtensions" version="10.0.7" />
-        <dependency id="System.Text.Json" version="10.0.7" />
+        <dependency id="MailKit" version="4.18.2" />
+        <dependency id="Microsoft.AspNetCore.Http.Abstractions" version="2.3.15" />
+        <dependency id="Microsoft.Extensions.Configuration" version="10.0.16" />
+        <dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="10.0.16" />
+        <dependency id="Microsoft.Extensions.Http" version="10.0.16" />
+        <dependency id="Microsoft.Extensions.Logging.Abstractions" version="10.0.16" />
+        <dependency id="Microsoft.Extensions.Options" version="10.0.16" />
+        <dependency id="Microsoft.Extensions.Options.ConfigurationExtensions" version="10.0.16" />
+        <dependency id="System.Text.Json" version="10.0.16" />
       </group>
       <group targetFramework="net11.0">
-        <dependency id="MailKit" version="4.16.0" />
-        <dependency id="Microsoft.AspNetCore.Http.Abstractions" version="2.3.0" />
+        <dependency id="MailKit" version="4.18.2" />
+        <dependency id="Microsoft.AspNetCore.Http.Abstractions" version="2.3.15" />
         <dependency id="Microsoft.Extensions.Configuration" version="11.0.1" />
         <dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="11.0.1" />
         <dependency id="Microsoft.Extensions.Http" version="11.0.1" />

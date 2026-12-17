@@ -26,8 +26,6 @@ Current focus:
 - Viber (`Cross.Messaging.Viber.*`)
 - WatsApp (`Cross.Messaging.WatsApp.*`)
 
-**Supported targets:** .NET Standard 2.1, .NET 6, .NET 7, .NET 8, .NET 9, .NET 10, .NET 11
-
 ## Install NuGet package
 
 Install the _Cross.Messaging_ [NuGet package](https://www.nuget.org/packages/Cross.Messaging/) into your .NET project:
