@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** —
 >
-> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H4 M1 L2.
+> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H3 M1 L2.
 
 **CodeRabbit:**
-- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open: C0 H4 M1 L2.
+- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open: C0 H3 M1 L2.
 
 **PR:** —
 
@@ -22,10 +22,6 @@
 ---
 
 ## Высокий (логика / licensing / auth model)
-
-### H6. Telegram PublishToTelegramChannel return codes inverted
-
-⬜ Docs: `0` both ok · `1` only image · `2` nothing. Current: if picture **succeeds** returns `2`; failure path maps message fail→`1`, ok→`0`. Fix send order/outcomes to match `ITelegramSenderService` contract.
 
 ### H7. Telegram SplitToLines drops overflow / wrong limit
 
@@ -75,6 +71,7 @@
 
 | # | Суть |
 |---|---|
+| ✅ #H6 Telegram PublishToTelegramChannel return codes | 0 both · 1 only image · 2 nothing; picture then message |
 | ✅ #H5 Messaggio parse message_id / recipient error | HTTP 2xx JSON: return message_id; throw on error entry |
 | ✅ #H4 ProstorSms ApiKey login:password | Documented + validate both sides; Basic encodes pair as-is |
 | ✅ #H3 BREAKING From 2.4.1→2.4.2 | Documented SMS contract, masking NS, Telegram enum NS, Apache license |
@@ -99,11 +96,10 @@
 
 ## Приоритет фиксов
 
-1. **H6** — Telegram `PublishToTelegramChannel` return codes.
-2. **H7** — Telegram `SplitToLines` / 4096 chunking (data loss).
-3. **H1** — nuspec `LICENSE` → `LICENSE.md`.
-4. **H2** — commit untracked provider/Telegram tests.
-5. **M1** — `releaseNotes` → CHANGELOG / BREAKING links.
-6. **L1–L2** — по желанию до/после PR.
+1. **H7** — Telegram `SplitToLines` / 4096 chunking (data loss).
+2. **H1** — nuspec `LICENSE` → `LICENSE.md`.
+3. **H2** — commit untracked provider/Telegram tests.
+4. **M1** — `releaseNotes` → CHANGELOG / BREAKING links.
+5. **L1–L2** — по желанию до/после PR.
 
 Кросс-версионный backlog: [`TO-DO.md`](TO-DO.md) (L3: missing CHANGELOG `v2.4.1`).

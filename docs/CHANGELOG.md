@@ -15,6 +15,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Mes
 - SMS: replaced `ISmsProvider.Name` with `GetProviderKind()` returning `SmsProviderEnum`; typed `MessagingSmsOptions` (`DefaultProvider`, `CountryProviders`, `Providers`) and added provider `Api` endpoint setting.
 - SMS: renamed `SmsClubSmsProvider` → `SMSClubSmsProvider`.
 - Telegram: added `AddTelegramSender` DI, `TelegramOptions` / channels, and scoped `ITelegramSenderService`.
+- Telegram: fixed `PublishToTelegramChannel` return codes (0 both · 1 only image · 2 nothing).
 - Telegram: moved `TelegramChannelTypeEnum` to namespace `Cross.Messaging.Telegram.Enums`.
 - Common: moved email/phone masking to `Cross.Messaging.Common.Masking`.
 - Discord: added embed/message DTOs (no sender yet).

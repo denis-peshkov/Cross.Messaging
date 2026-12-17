@@ -18,23 +18,39 @@ public class TelegramSenderService : ITelegramSenderService
     public TelegramSenderService(
         ILogger<TelegramSenderService> logger,
         IOptionsSnapshot<TelegramOptions> options)
+        : this(logger, options, new HttpClient())
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="TelegramSenderService" /> class with an injected HTTP client.
+    /// </summary>
+    /// <param name="logger">Logger instance.</param>
+    /// <param name="options">Bound Telegram configuration snapshot.</param>
+    /// <param name="httpClient">HTTP client used to call Telegram Bot API.</param>
+    public TelegramSenderService(
+        ILogger<TelegramSenderService> logger,
+        IOptionsSnapshot<TelegramOptions> options,
+        HttpClient httpClient)
     {
         _logger = logger;
         _options = options.Value;
-        HttpClient = new HttpClient();
+        HttpClient = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
     }
 
     /// <inheritdoc />
     public async Task<int> PublishToTelegramChannel(string channelId, string post, string picture)
     {
-        var result = 2;
+        // Order: picture then message. Codes: 0 both · 1 only image · 2 nothing.
+        var pictureSent = await SendAsync(DataTypeEnum.Picture, picture, channelId).ConfigureAwait(false);
+        var messageSent = await SendAsync(DataTypeEnum.Message, post, channelId).ConfigureAwait(false);
 
-        if (!await SendAsync(DataTypeEnum.Picture, picture, channelId).ConfigureAwait(false))
+        if (pictureSent && messageSent)
         {
-            result = !await SendAsync(DataTypeEnum.Message, post, channelId).ConfigureAwait(false) ? 1 : 0;
+            return 0;
         }
 
-        return result;
+        return pictureSent ? 1 : 2;
     }
 
     /// <inheritdoc />
