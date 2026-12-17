@@ -12,7 +12,7 @@
 > **Maintenance:** `node .cursor/skills/release-plan/scripts/release-plan-to-master.mjs --write`
 > **Note:** local `origin` URL still points at `Cross.Notification.git`; GitHub canonical repo is [denis-peshkov/Cross.Messaging](https://github.com/denis-peshkov/Cross.Messaging).
 
-**Change summary:** **29** items — ✅ **9** (31%) · 🟨 **6** (21%) · ⬜ **14** (48%) · ❌ **0** (0%)
+**Change summary:** **29** items — ✅ **11** (38%) · 🟨 **6** (21%) · ⬜ **12** (41%) · ❌ **0** (0%)
 
 ---
 
@@ -85,7 +85,7 @@
 | Q2 | `dotnet test` Release | ⬜ same; plus commit untracked provider/Telegram tests (#H2) |
 | Q3 | CI `.NET` green on release path | ⬜ нет PR / tip не на publish path |
 | Q4 | SonarCloud / quality gate | ⬜ после PR / push |
-| Q5 | Untracked tests committed | ⬜ #H2 |
+| Q5 | Untracked tests committed | ✅ #H2 |
 
 ---
 
@@ -114,11 +114,11 @@
 
 | # | Item | Status |
 |---|---|---|
-| G1 | Go / No-Go recorded | 🟨 **No-Go** — H2 tests, M1 releaseNotes, CI/PR |
+| G1 | Go / No-Go recorded | 🟨 **No-Go** — M1 releaseNotes, CI/PR |
 | G2 | Publish blockers cleared | ⬜ H1 · H2 · M1 · Q1–Q4 |
 
 - **Date:** 2026-12-17
-- **Notes:** Version plan + BREAKING + CHANGELOG готовы. Blockers: untracked tests (#H2), `releaseNotes` links (#M1), нет PR/CI.
+- **Notes:** Version plan + BREAKING + CHANGELOG готовы. Blockers: `releaseNotes` links (#M1), нет PR/CI.
 
 ---
 
@@ -135,7 +135,7 @@
 | # | Issue | Recommendation | Status |
 |---|---|---|---|
 | R1 | nuspec `../LICENSE` missing | Fixed → `LICENSE.md` (#H1) | ✅ |
-| R2 | Untracked tests | Commit provider + Telegram tests (#H2) | ⬜ |
+| R2 | Untracked tests | Committed (#H2) | ✅ |
 | R3 | Inline nuspec releaseNotes | Link CHANGELOG / BREAKING (#M1) | ⬜ |
 | R4 | Stale `origin` remote name | Optional `git remote set-url` (#L2) | 🟨 |
 | R5 | Feature volume vs Patch | Owner decide `2.4.2` vs `2.5.0` before tag (#P1) | 🟨 |
