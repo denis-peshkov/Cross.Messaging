@@ -1,6 +1,6 @@
 ﻿Ниже — **проблемы внутри библиотеки**, по уровню критичности. Аудит по дельте ветки относительно базовой ветки (обычно `master`).
 
-> **Версия:** `2.4.2` · **ветка:** `dev` · **база:** `origin/master` (`v2.4.1`) · **дата:** `2026-12-17`
+> **Версия:** `2.4.2` · **ветка:** `dev` (`4ba3001`) · **база:** `origin/master` (`v2.4.1` / `b14ffac`) · **дата:** `2026-12-17`
 >
 > **Релиз (если есть):** https://github.com/denis-peshkov/Cross.Messaging/releases/tag/v2.4.2
 >
@@ -8,7 +8,7 @@
 >
 > **Предыдущий план:** —
 >
-> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open C/H/M/L пустые.
+> Дельта: `origin/master...HEAD` — **14** коммита · **72** файлов · **+2900 / −328**. Open C/H/M/L пустые.
 
 **CodeRabbit:**
 - `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open C/H/M/L пустые.
@@ -51,17 +51,17 @@
 |---|---|
 | ✅ #L2 origin remote → Cross.Messaging | `git remote set-url origin git@github.com:denis-peshkov/Cross.Messaging.git` |
 | ✅ #L1 GitVersion next-version 2.0.0 floor | dismissed: tags dominate; floor left as-is |
-| ✅ #M1 nuspec releaseNotes → docs links | CHANGELOG.md + BREAKING.md (no inline historical dump) |
+| ✅ #M1 nuspec releaseNotes | Short 2.4.2 summary + CHANGELOG / BREAKING links |
 | ✅ #H2 SMS/Telegram provider tests tracked | Provider + Telegram Extensions/Options/Services tests in git |
 | ✅ #H1 nuspec LICENSE.md pack path | `<file src="../LICENSE.md" target="LICENSE.md" />` matches metadata |
 | ✅ #H7 Telegram split 4096 + template then edit | Decoded chunks; sendMessage stub → editMessageText for oversized |
 | ✅ #H6 Telegram PublishToTelegramChannel return codes | 0 both · 1 only image · 2 nothing; picture then message |
 | ✅ #H5 Messaggio parse message_id / recipient error | HTTP 2xx JSON: return message_id; throw on error entry |
 | ✅ #H4 ProstorSms ApiKey login:password | Documented + validate both sides; Basic encodes pair as-is |
-| ✅ #H3 BREAKING From 2.4.1→2.4.2 | Documented SMS contract, masking NS, Telegram enum NS, Apache license |
+| ✅ #H3 BREAKING From 2.4.1→2.4.2 | Documented SMS contract, masking NS, Telegram enum NS, Apache, Prostor ApiKey |
 | ✅ #M2 CHANGELOG v2.4.2 | English section for library / license / tests / docs / tooling |
 | ✅ #M3 Telegram AddTelegramSender DI | Options + scoped `ITelegramSenderService` |
-| ✅ #M4 Unified SMS providers | Prostor/SmsTo/Messaggio/Intistele on `ISmsProvider`; `GetProviderKind` + `SmsProviderEnum` options |
+| ✅ #M4 Unified SMS providers | Prostor / SMSto / Messaggio / IntisTele on `ISmsProvider`; `GetProviderKind` + enum options |
 | ✅ #M5 Masking → Common.Masking | Namespace move for email/phone masks |
 | ✅ #L4 Discord embed DTOs | Author/Embed/Field/Footer/Image/Thumbnail stubs |
 | ✅ #L5 Apache 2.0 LICENSE.md | Replaced MIT `LICENSE` |
@@ -71,15 +71,18 @@
 
 ## Что в библиотеке уже нормально
 
-- `AddSmsSender` still registers a provider only when referenced by `DefaultProvider` / `CountryProviders` **and** present under `Providers`.
-- Telnyx / SMSClub send flows remain; new providers share the same `ISmsSenderService` routing.
+- `AddSmsSender` registers a provider only when referenced by `DefaultProvider` / `CountryProviders` **and** present under `Providers`.
+- Telnyx / SMSClub send flows remain; new providers share `ISmsSenderService` routing.
+- Short Telegram messages (≤4096) use a single `sendMessage`; oversized use template→edit per chunk.
 - Email public method signatures unchanged (formatting + `ConfigureAwait` only).
-- Masking helpers still available under the new namespace.
+- Masking helpers available under `Cross.Messaging.Common.Masking`.
+- Local Unit suite: **175** passed × net6–10 (`Category=Unit`) on tip.
+- Readiness checklist: [`RELEASE-PLAN-to-master.md`](RELEASE-PLAN-to-master.md).
 
 ---
 
 ## Приоритет фиксов
 
-_(пусто — open C/H/M/L пустые; backlog → [`TO-DO.md`](TO-DO.md).)_
+_(пусто — open C/H/M/L пустые; ship gate → [`RELEASE-PLAN-to-master.md`](RELEASE-PLAN-to-master.md); backlog → [`TO-DO.md`](TO-DO.md).)_
 
 Кросс-версионный backlog: [`TO-DO.md`](TO-DO.md) (L3: missing CHANGELOG `v2.4.1`).
