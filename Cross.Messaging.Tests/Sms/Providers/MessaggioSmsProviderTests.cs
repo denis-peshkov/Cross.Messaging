@@ -114,4 +114,174 @@ public sealed class MessaggioSmsProviderTests
 
         await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*message id*");
     }
+
+    [Test]
+    [Category("Unit")]
+    public async Task GivenNullOptions_WhenSend_ThenThrowsArgumentNullException()
+    {
+        var sut = new MessaggioSmsProvider(new HttpClient());
+
+        var act = () => sut.SendAsync("+15551234567", "hello", null!, CancellationToken.None);
+
+        await act.Should().ThrowAsync<ArgumentNullException>().WithParameterName("options");
+    }
+
+    [Test]
+    [Category("Unit")]
+    public async Task GivenMissingApi_WhenSend_ThenThrowsInvalidOperationException()
+    {
+        var sut = new MessaggioSmsProvider(new HttpClient());
+        var options = new MessagingSmsProviderOptions { ApiKey = "TOKEN", From = "SENDER" };
+
+        var act = () => sut.SendAsync("+15551234567", "hello", options, CancellationToken.None);
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*Api*");
+    }
+
+    [Test]
+    [Category("Unit")]
+    public async Task GivenMissingApiKey_WhenSend_ThenThrowsInvalidOperationException()
+    {
+        var sut = new MessaggioSmsProvider(new HttpClient());
+        var options = new MessagingSmsProviderOptions
+        {
+            Api = "https://api.messaggio.example/v1/send",
+            From = "SENDER",
+        };
+
+        var act = () => sut.SendAsync("+15551234567", "hello", options, CancellationToken.None);
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*ApiKey*");
+    }
+
+    [Test]
+    [Category("Unit")]
+    public async Task GivenMissingFrom_WhenSend_ThenThrowsInvalidOperationException()
+    {
+        var sut = new MessaggioSmsProvider(new HttpClient());
+        var options = new MessagingSmsProviderOptions
+        {
+            Api = "https://api.messaggio.example/v1/send",
+            ApiKey = "TOKEN",
+        };
+
+        var act = () => sut.SendAsync("+15551234567", "hello", options, CancellationToken.None);
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*From*");
+    }
+
+    [Test]
+    [Category("Unit")]
+    public async Task GivenHttpError_WhenSend_ThenThrowsWithStatusAndBody()
+    {
+        var handler = new Mock<HttpMessageHandler>();
+        handler.Protected()
+            .Setup<Task<HttpResponseMessage>>(
+                "SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(),
+                ItExpr.IsAny<CancellationToken>())
+            .ReturnsAsync(new HttpResponseMessage(HttpStatusCode.BadRequest)
+            {
+                Content = new StringContent("bad"),
+            });
+
+        var sut = new MessaggioSmsProvider(new HttpClient(handler.Object));
+        var options = new MessagingSmsProviderOptions
+        {
+            Api = "https://api.messaggio.example/v1/send",
+            ApiKey = "TOKEN",
+            From = "SENDER",
+        };
+
+        var act = () => sut.SendAsync("+15551234567", "hello", options, CancellationToken.None);
+
+        var exception = await act.Should().ThrowAsync<InvalidOperationException>();
+        exception.Which.Message.Should().Contain("400");
+        exception.Which.Message.Should().Contain("bad");
+    }
+
+    [Test]
+    [Category("Unit")]
+    public async Task GivenInvalidJson_WhenSend_ThenThrowsInvalidOperationException()
+    {
+        var handler = new Mock<HttpMessageHandler>();
+        handler.Protected()
+            .Setup<Task<HttpResponseMessage>>(
+                "SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(),
+                ItExpr.IsAny<CancellationToken>())
+            .ReturnsAsync(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("{not-json"),
+            });
+
+        var sut = new MessaggioSmsProvider(new HttpClient(handler.Object));
+        var options = new MessagingSmsProviderOptions
+        {
+            Api = "https://api.messaggio.example/v1/send",
+            ApiKey = "TOKEN",
+            From = "SENDER",
+        };
+
+        var act = () => sut.SendAsync("+15551234567", "hello", options, CancellationToken.None);
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*response JSON is invalid*");
+    }
+
+    [Test]
+    [Category("Unit")]
+    public async Task GivenMissingMessagesArray_WhenSend_ThenThrowsInvalidOperationException()
+    {
+        var handler = new Mock<HttpMessageHandler>();
+        handler.Protected()
+            .Setup<Task<HttpResponseMessage>>(
+                "SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(),
+                ItExpr.IsAny<CancellationToken>())
+            .ReturnsAsync(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent("{}"),
+            });
+
+        var sut = new MessaggioSmsProvider(new HttpClient(handler.Object));
+        var options = new MessagingSmsProviderOptions
+        {
+            Api = "https://api.messaggio.example/v1/send",
+            ApiKey = "TOKEN",
+            From = "SENDER",
+        };
+
+        var act = () => sut.SendAsync("+15551234567", "hello", options, CancellationToken.None);
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*messages array*");
+    }
+
+    [Test]
+    [Category("Unit")]
+    public async Task GivenErrorWithTitleOnly_WhenSend_ThenThrowsWithTitle()
+    {
+        var handler = new Mock<HttpMessageHandler>();
+        handler.Protected()
+            .Setup<Task<HttpResponseMessage>>(
+                "SendAsync",
+                ItExpr.IsAny<HttpRequestMessage>(),
+                ItExpr.IsAny<CancellationToken>())
+            .ReturnsAsync(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new StringContent(
+                    """{"messages":[{"recipient":{"phone":"+15551234567"},"error":{"title":"Rejected"}}]}"""),
+            });
+
+        var sut = new MessaggioSmsProvider(new HttpClient(handler.Object));
+        var options = new MessagingSmsProviderOptions
+        {
+            Api = "https://api.messaggio.example/v1/send",
+            ApiKey = "TOKEN",
+            From = "SENDER",
+        };
+
+        var act = () => sut.SendAsync("+15551234567", "hello", options, CancellationToken.None);
+
+        await act.Should().ThrowAsync<InvalidOperationException>().WithMessage("*Rejected*");
+    }
 }

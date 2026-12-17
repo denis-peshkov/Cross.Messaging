@@ -13,6 +13,7 @@ global using System.Text.Json;
 global using System.Threading;
 global using System.Threading.Tasks;
 global using Cross.Messaging.Common.Masking;
+global using Cross.Messaging.Discord.Dtos;
 global using Cross.Messaging.Email;
 global using Cross.Messaging.Email.Extensions;
 global using Cross.Messaging.Email.Options;

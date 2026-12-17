@@ -192,4 +192,46 @@ public sealed class SmsExtensionsTests
         smsProviders[0].GetProviderKind().Should().Be(SmsProviderEnum.Telnyx);
         services.Any(s => s.ServiceType == typeof(SMSClubSmsProvider)).Should().BeFalse();
     }
+
+    [Test]
+    public void GivenLegacyProvidersConfigured_WhenAddSmsSender_ThenRegistersAllReferencedProviders()
+    {
+        var config = BuildConfig(d =>
+        {
+            d[$"{MessagingSmsOptions.SectionName}:DefaultProvider"] = "ProstorSms";
+            d[$"{MessagingSmsOptions.SectionName}:CountryProviders:UA"] = "SMSto";
+            d[$"{MessagingSmsOptions.SectionName}:CountryProviders:IT"] = "Messaggio";
+            d[$"{MessagingSmsOptions.SectionName}:CountryProviders:KZ"] = "IntisTele";
+            d[$"{MessagingSmsOptions.SectionName}:Providers:ProstorSms:Api"] = "https://prostor.example/send";
+            d[$"{MessagingSmsOptions.SectionName}:Providers:ProstorSms:ApiKey"] = "login:password";
+            d[$"{MessagingSmsOptions.SectionName}:Providers:ProstorSms:From"] = "SENDER";
+            d[$"{MessagingSmsOptions.SectionName}:Providers:SMSto:Api"] = "https://smsto.example/send";
+            d[$"{MessagingSmsOptions.SectionName}:Providers:SMSto:ApiKey"] = "KEY";
+            d[$"{MessagingSmsOptions.SectionName}:Providers:SMSto:From"] = "SENDER";
+            d[$"{MessagingSmsOptions.SectionName}:Providers:Messaggio:Api"] = "https://messaggio.example/send";
+            d[$"{MessagingSmsOptions.SectionName}:Providers:Messaggio:ApiKey"] = "TOKEN";
+            d[$"{MessagingSmsOptions.SectionName}:Providers:Messaggio:From"] = "SENDER";
+            d[$"{MessagingSmsOptions.SectionName}:Providers:IntisTele:Api"] = "https://intistele.example/send";
+            d[$"{MessagingSmsOptions.SectionName}:Providers:IntisTele:ApiKey"] = "basic";
+            d[$"{MessagingSmsOptions.SectionName}:Providers:IntisTele:From"] = "SENDER";
+        });
+
+        var services = new ServiceCollection();
+        services.AddOptions();
+        services.AddSingleton<ILogger<SmsSenderService>>(NullLogger<SmsSenderService>.Instance);
+        services.AddSmsSender(config);
+
+        using var provider = services.BuildServiceProvider();
+        using var scope = provider.CreateScope();
+        var kinds = scope.ServiceProvider.GetServices<ISmsProvider>().Select(p => p.GetProviderKind()).ToList();
+
+        kinds.Should().BeEquivalentTo(new[]
+        {
+            SmsProviderEnum.SMSClub,
+            SmsProviderEnum.ProstorSms,
+            SmsProviderEnum.SMSto,
+            SmsProviderEnum.Messaggio,
+            SmsProviderEnum.IntisTele,
+        });
+    }
 }
