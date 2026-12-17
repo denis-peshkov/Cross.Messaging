@@ -39,8 +39,7 @@ public class SmsSenderService : ISmsSenderService
         var providerType = ResolveProviderKind(destination);
         if (providerType is null)
         {
-            throw new InvalidOperationException(
-                "SMS provider is not configured. Set MessagingSms:DefaultProvider or CountryProviders.");
+            throw new InvalidOperationException("SMS provider is not configured. Set MessagingSms:DefaultProvider or CountryProviders.");
         }
 
         if (!_providers.TryGetValue(providerType.Value, out var provider))
@@ -50,8 +49,7 @@ public class SmsSenderService : ISmsSenderService
 
         if (!TryGetProviderOptions(providerType.Value, out var providerOptions))
         {
-            throw new InvalidOperationException(
-                $"SMS provider settings for '{providerType.Value}' are missing under MessagingSms:Providers.");
+            throw new InvalidOperationException($"SMS provider settings for '{providerType.Value}' are missing under MessagingSms:Providers.");
         }
 
         var maskedDestination = PhoneDestinationMask.Mask(destination);

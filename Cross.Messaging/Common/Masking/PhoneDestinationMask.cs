@@ -1,4 +1,4 @@
-﻿namespace Cross.Messaging.Masking;
+﻿namespace Cross.Messaging.Common.Masking;
 
 /// <summary>
 /// Masks phone numbers for logging and exception messages.

@@ -1,4 +1,4 @@
-﻿namespace Cross.Messaging.Masking;
+﻿namespace Cross.Messaging.Common.Masking;
 
 /// <summary>
 /// Masks email addresses for logging and exception messages.

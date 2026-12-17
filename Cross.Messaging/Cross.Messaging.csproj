@@ -86,6 +86,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Folder Include="Common\" />
     <Folder Include="Viber\" />
     <Folder Include="WatsApp\" />
   </ItemGroup>
