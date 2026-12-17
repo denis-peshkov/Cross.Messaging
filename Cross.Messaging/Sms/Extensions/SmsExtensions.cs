@@ -47,11 +47,11 @@ public static class SmsExtensions
                 sp.GetRequiredService<ProstorSmsProvider>()));
         }
 
-        if (HasConfiguredProvider(section, SmsProviderEnum.SmsTo))
+        if (HasConfiguredProvider(section, SmsProviderEnum.SMSto))
         {
-            services.AddHttpClient<SmsToSmsProvider>();
-            services.TryAddEnumerable(ServiceDescriptor.Scoped<ISmsProvider, SmsToSmsProvider>(sp =>
-                sp.GetRequiredService<SmsToSmsProvider>()));
+            services.AddHttpClient<SMStoSmsProvider>();
+            services.TryAddEnumerable(ServiceDescriptor.Scoped<ISmsProvider, SMStoSmsProvider>(sp =>
+                sp.GetRequiredService<SMStoSmsProvider>()));
         }
 
         if (HasConfiguredProvider(section, SmsProviderEnum.Messaggio))
@@ -61,11 +61,11 @@ public static class SmsExtensions
                 sp.GetRequiredService<MessaggioSmsProvider>()));
         }
 
-        if (HasConfiguredProvider(section, SmsProviderEnum.Intistele))
+        if (HasConfiguredProvider(section, SmsProviderEnum.IntisTele))
         {
-            services.AddHttpClient<IntisteleSmsProvider>();
-            services.TryAddEnumerable(ServiceDescriptor.Scoped<ISmsProvider, IntisteleSmsProvider>(sp =>
-                sp.GetRequiredService<IntisteleSmsProvider>()));
+            services.AddHttpClient<IntisTeleSmsProvider>();
+            services.TryAddEnumerable(ServiceDescriptor.Scoped<ISmsProvider, IntisTeleSmsProvider>(sp =>
+                sp.GetRequiredService<IntisTeleSmsProvider>()));
         }
 
         services.TryAddScoped<ISmsSenderService, SmsSenderService>();

@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** —
 >
-> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H5 M1 L2.
+> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H4 M1 L2.
 
 **CodeRabbit:**
-- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open: C0 H5 M1 L2.
+- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open: C0 H4 M1 L2.
 
 **PR:** —
 
@@ -22,10 +22,6 @@
 ---
 
 ## Высокий (логика / licensing / auth model)
-
-### H5. Messaggio ignores body errors on HTTP 2xx
-
-⬜ `MessaggioSmsProvider.SendAsync` returns `string.Empty` after success status without parsing recipients / `message_id` / per-entry errors. Align with `ISmsProvider` return (message id) and throw on recipient error entries.
 
 ### H6. Telegram PublishToTelegramChannel return codes inverted
 
@@ -79,6 +75,7 @@
 
 | # | Суть |
 |---|---|
+| ✅ #H5 Messaggio parse message_id / recipient error | HTTP 2xx JSON: return message_id; throw on error entry |
 | ✅ #H4 ProstorSms ApiKey login:password | Documented + validate both sides; Basic encodes pair as-is |
 | ✅ #H3 BREAKING From 2.4.1→2.4.2 | Documented SMS contract, masking NS, Telegram enum NS, Apache license |
 | ✅ #M2 CHANGELOG v2.4.2 | English section for library / license / tests / docs / tooling |
@@ -104,10 +101,9 @@
 
 1. **H6** — Telegram `PublishToTelegramChannel` return codes.
 2. **H7** — Telegram `SplitToLines` / 4096 chunking (data loss).
-3. **H5** — Messaggio parse success body / message id.
-4. **H1** — nuspec `LICENSE` → `LICENSE.md`.
-5. **H2** — commit untracked provider/Telegram tests.
-6. **M1** — `releaseNotes` → CHANGELOG / BREAKING links.
-7. **L1–L2** — по желанию до/после PR.
+3. **H1** — nuspec `LICENSE` → `LICENSE.md`.
+4. **H2** — commit untracked provider/Telegram tests.
+5. **M1** — `releaseNotes` → CHANGELOG / BREAKING links.
+6. **L1–L2** — по желанию до/после PR.
 
 Кросс-версионный backlog: [`TO-DO.md`](TO-DO.md) (L3: missing CHANGELOG `v2.4.1`).

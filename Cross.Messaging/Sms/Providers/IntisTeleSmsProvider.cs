@@ -1,12 +1,12 @@
 ﻿namespace Cross.Messaging.Sms.Providers;
 
 /// <summary>
-/// Intistele HTTP API SMS provider.
+/// IntisTele HTTP API SMS provider.
 /// </summary>
-public sealed class IntisteleSmsProvider : ISmsProvider
+public sealed class IntisTeleSmsProvider : ISmsProvider
 {
     /// <inheritdoc />
-    public SmsProviderEnum GetProviderKind() => SmsProviderEnum.Intistele;
+    public SmsProviderEnum GetProviderKind() => SmsProviderEnum.IntisTele;
 
     /// <inheritdoc />
     public async Task<string> SendAsync(
@@ -22,17 +22,17 @@ public sealed class IntisteleSmsProvider : ISmsProvider
 
         if (string.IsNullOrWhiteSpace(options.Api))
         {
-            throw new InvalidOperationException("Intistele Api is required.");
+            throw new InvalidOperationException("IntisTele Api is required.");
         }
 
         if (string.IsNullOrWhiteSpace(options.ApiKey))
         {
-            throw new InvalidOperationException("Intistele ApiKey is required.");
+            throw new InvalidOperationException("IntisTele ApiKey is required.");
         }
 
         if (string.IsNullOrWhiteSpace(options.From))
         {
-            throw new InvalidOperationException("Intistele From (originator) is required.");
+            throw new InvalidOperationException("IntisTele From (originator) is required.");
         }
 
         var payload = new Dictionary<string, object>(StringComparer.Ordinal)
@@ -59,7 +59,7 @@ public sealed class IntisteleSmsProvider : ISmsProvider
         if (!response.IsSuccessStatusCode)
         {
             throw new InvalidOperationException(
-                $"Intistele SMS send failed with status {(int)response.StatusCode} ({response.StatusCode}). Response: {Truncate(responseBody)}");
+                $"IntisTele SMS send failed with status {(int)response.StatusCode} ({response.StatusCode}). Response: {Truncate(responseBody)}");
         }
 
         return string.Empty;
@@ -82,10 +82,10 @@ public sealed class IntisteleSmsProvider : ISmsProvider
     private readonly HttpClient _httpClient;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="IntisteleSmsProvider" /> class.
+    /// Initializes a new instance of the <see cref="IntisTeleSmsProvider" /> class.
     /// </summary>
-    /// <param name="httpClient">HTTP client used to call Intistele API.</param>
-    public IntisteleSmsProvider(HttpClient httpClient)
+    /// <param name="httpClient">HTTP client used to call IntisTele API.</param>
+    public IntisTeleSmsProvider(HttpClient httpClient)
     {
         _httpClient = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
     }

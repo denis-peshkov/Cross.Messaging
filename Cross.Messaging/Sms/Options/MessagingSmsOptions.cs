@@ -50,7 +50,7 @@ public class MessagingSmsProviderOptions
     public string MessagingProfileId { get; set; }
 
     /// <summary>
-    /// Provider HTTP endpoint URL (required by ProstorSms, SmsTo, Messaggio, Intistele).
+    /// Provider HTTP endpoint URL (required by ProstorSms, SMSto, Messaggio, IntisTele).
     /// </summary>
     public string Api { get; set; }
 }

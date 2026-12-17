@@ -9,7 +9,7 @@ public enum SmsProviderEnum
     Telnyx,
     SMSClub,
     ProstorSms,
-    SmsTo,
+    SMSto,
     Messaggio,
-    Intistele,
+    IntisTele,
 }

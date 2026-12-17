@@ -3,10 +3,10 @@
 /// <summary>
 /// SMS.to HTTP API provider.
 /// </summary>
-public sealed class SmsToSmsProvider : ISmsProvider
+public sealed class SMStoSmsProvider : ISmsProvider
 {
     /// <inheritdoc />
-    public SmsProviderEnum GetProviderKind() => SmsProviderEnum.SmsTo;
+    public SmsProviderEnum GetProviderKind() => SmsProviderEnum.SMSto;
 
     /// <inheritdoc />
     public async Task<string> SendAsync(
@@ -22,17 +22,17 @@ public sealed class SmsToSmsProvider : ISmsProvider
 
         if (string.IsNullOrWhiteSpace(options.Api))
         {
-            throw new InvalidOperationException("SmsTo Api is required.");
+            throw new InvalidOperationException("SMSto Api is required.");
         }
 
         if (string.IsNullOrWhiteSpace(options.ApiKey))
         {
-            throw new InvalidOperationException("SmsTo ApiKey is required.");
+            throw new InvalidOperationException("SMSto ApiKey is required.");
         }
 
         if (string.IsNullOrWhiteSpace(options.From))
         {
-            throw new InvalidOperationException("SmsTo From (sender_id) is required.");
+            throw new InvalidOperationException("SMSto From (sender_id) is required.");
         }
 
         var url =
@@ -49,7 +49,7 @@ public sealed class SmsToSmsProvider : ISmsProvider
         if (!response.IsSuccessStatusCode)
         {
             throw new InvalidOperationException(
-                $"SmsTo SMS send failed with status {(int)response.StatusCode} ({response.StatusCode}). Response: {Truncate(responseBody)}");
+                $"SMSto SMS send failed with status {(int)response.StatusCode} ({response.StatusCode}). Response: {Truncate(responseBody)}");
         }
 
         return string.Empty;
@@ -72,10 +72,10 @@ public sealed class SmsToSmsProvider : ISmsProvider
     private readonly HttpClient _httpClient;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="SmsToSmsProvider" /> class.
+    /// Initializes a new instance of the <see cref="SMStoSmsProvider" /> class.
     /// </summary>
     /// <param name="httpClient">HTTP client used to call SMS.to API.</param>
-    public SmsToSmsProvider(HttpClient httpClient)
+    public SMStoSmsProvider(HttpClient httpClient)
     {
         _httpClient = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
     }
