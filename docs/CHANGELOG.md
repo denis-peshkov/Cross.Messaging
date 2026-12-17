@@ -4,7 +4,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Mes
 
 ---
 
-## v2.4.2 — 17 Dec 2026
+## v2.5.0 — 17 Dec 2026
 
 ### Library
 
@@ -21,6 +21,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Mes
 - Common: moved email/phone masking to `Cross.Messaging.Common.Masking`.
 - Discord: added embed/message DTOs (no sender yet).
 - Email: applied `ConfigureAwait(false)` on sender async paths.
+- Packaging: added `net11.0` TFM (Microsoft.Extensions.* `11.0.1` for that target).
 
 ### Packaging / license
 
@@ -28,15 +29,15 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Mes
 
 ### Tests
 
-- SMS/Telegram/Email tests updated for `SmsProviderEnum`, `GetProviderKind`, and masking namespace move.
+- SMS/Telegram/Email tests updated for `SmsProviderEnum`, `GetProviderKind`, and masking namespace move; test TFMs include `net11.0`.
 
 ### Documentation
 
-- Added `docs/BREAKING.md` scaffold and `docs/CHANGELOG.md` (from `ReleaseNotes.txt`); README examples refreshed.
+- Added `docs/BREAKING.md`, `docs/CHANGELOG.md`, `docs/CONTRIBUTING.md`; README TFM badge and samples refreshed.
 
 ### Repository tooling
 
-- EditorConfig, CodeRabbit, GitVersion, SonarLint, and cursor sync helper scripts.
+- GitHub issue/PR templates and workflows adapted for Cross.Messaging; EditorConfig, CodeRabbit, GitVersion (`next-version` floor `2.5.0`), SonarLint, cursor sync helpers.
 
 ---
 

@@ -5,15 +5,15 @@ Sections are **newest first** (top) → **oldest last** (bottom). When skipping 
 
 | Upgrade path | Section |
 |---|---|
-| `2.4.1` → `2.4.2+` | [From 2.4.1 to 2.4.2](#from-241-to-242) |
+| `2.4.1` → `2.5.0+` | [From 2.4.1 to 2.5.0](#from-241-to-250) |
 
 Breaking-change details live **only** in this file. [`Cross.Messaging/config.nuspec`](../Cross.Messaging/config.nuspec) `releaseNotes` should link here and must not duplicate the versioned sections.
 
 ---
 
-## From 2.4.1 to 2.4.2
+## From 2.4.1 to 2.5.0
 
-Release: [v2.4.2](https://github.com/denis-peshkov/Cross.Messaging/releases/tag/v2.4.2).
+Release: [v2.5.0](https://github.com/denis-peshkov/Cross.Messaging/releases/tag/v2.5.0).
 
 ### SMS provider contract
 
@@ -47,4 +47,3 @@ Appsettings still use string keys/values that parse to `SmsProviderEnum` (case-i
 | Change | Action |
 |---|---|
 | MIT → Apache 2.0 | Review `LICENSE.md` / NOTICE obligations for redistribution |
-

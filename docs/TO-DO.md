@@ -22,7 +22,7 @@
 
 ### L3. CHANGELOG missing v2.4.1 section
 
-Published tag `v2.4.1` has no `## v2.4.1` in [`docs/CHANGELOG.md`](CHANGELOG.md) (gap between 2.4.0 and 2.4.2). Backfill from release notes / commit when convenient.
+Published tag `v2.4.1` has no `## v2.4.1` in [`docs/CHANGELOG.md`](CHANGELOG.md) (gap between 2.4.0 and 2.5.0). Backfill from release notes / commit when convenient.
 
 ---
 
