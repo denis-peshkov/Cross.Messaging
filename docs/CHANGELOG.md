@@ -1,6 +1,37 @@
-# Changelog — Cross.Messaging
+﻿# Changelog — Cross.Messaging
 
 Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Messaging/releases).
+
+---
+
+## v2.4.2 — 17 Dec 2026
+
+### Library
+
+- SMS: migrated ProstorSms, SmsTo, Messaggio, and Intistele onto `ISmsProvider` / `AddSmsSender` (unified with Telnyx and SMSClub).
+- SMS: replaced `ISmsProvider.Name` with `GetProviderKind()` returning `SmsProviderEnum`; typed `MessagingSmsOptions` (`DefaultProvider`, `CountryProviders`, `Providers`) and added provider `Api` endpoint setting.
+- SMS: renamed `SmsClubSmsProvider` → `SMSClubSmsProvider`.
+- Telegram: added `AddTelegramSender` DI, `TelegramOptions` / channels, and scoped `ITelegramSenderService`.
+- Telegram: moved `TelegramChannelTypeEnum` to namespace `Cross.Messaging.Telegram.Enums`.
+- Common: moved email/phone masking to `Cross.Messaging.Common.Masking`.
+- Discord: added embed/message DTOs (no sender yet).
+- Email: applied `ConfigureAwait(false)` on sender async paths.
+
+### Packaging / license
+
+- License: replaced MIT (`LICENSE`) with Apache 2.0 (`LICENSE.md`).
+
+### Tests
+
+- SMS/Telegram/Email tests updated for `SmsProviderEnum`, `GetProviderKind`, and masking namespace move.
+
+### Documentation
+
+- Added `docs/BREAKING.md` scaffold and `docs/CHANGELOG.md` (from `ReleaseNotes.txt`); README examples refreshed.
+
+### Repository tooling
+
+- EditorConfig, CodeRabbit, GitVersion, SonarLint, and cursor sync helper scripts.
 
 ---
 
