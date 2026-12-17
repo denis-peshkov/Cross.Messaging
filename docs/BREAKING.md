@@ -25,6 +25,7 @@ Release: [v2.4.2](https://github.com/denis-peshkov/Cross.Messaging/releases/tag/
 | `MessagingSmsOptions.CountryProviders` | Values were `string`; now `SmsProviderEnum` |
 | `MessagingSmsOptions.Providers` | Keys were `string`; now `SmsProviderEnum` (JSON/config keys remain provider enum names, e.g. `Telnyx`, `SMSClub`) |
 | New providers | ProstorSms, SmsTo, Messaggio, Intistele require `Providers:{Name}:Api` (HTTP endpoint) plus credentials |
+| ProstorSms `ApiKey` | Must be `login:password` (both sides non-empty); Basic encodes that pair as-is (legacy sent `Login:` with empty password) |
 
 Appsettings still use string keys/values that parse to `SmsProviderEnum` (case-insensitive). Custom `ISmsProvider` implementations must return `GetProviderKind()`.
 

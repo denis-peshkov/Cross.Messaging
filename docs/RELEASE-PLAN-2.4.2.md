@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** —
 >
-> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H6 M1 L2.
+> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H5 M1 L2.
 
 **CodeRabbit:**
-- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open: C0 H6 M1 L2.
+- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open: C0 H5 M1 L2.
 
 **PR:** —
 
@@ -22,10 +22,6 @@
 ---
 
 ## Высокий (логика / licensing / auth model)
-
-### H4. ProstorSms Basic auth uses ApiKey with empty password
-
-⬜ `ProstorSmsProvider` encodes `ApiKey + ":"` (password always empty). CR: send documented login+password as one credential; neither side empty — extend options or require `login:password` in `ApiKey` and validate both parts.
 
 ### H5. Messaggio ignores body errors on HTTP 2xx
 
@@ -74,6 +70,7 @@
 - Discord embed/message DTOs shipped without a Discord sender (scaffold for a later channel).
 - SMS `Providers` dictionary typed as `Dictionary<SmsProviderEnum, …>`; host JSON/config keys remain enum names (case-insensitive parse).
 - License switch MIT → Apache 2.0 is intentional for this release (see BREAKING).
+- ProstorSms `ApiKey` = Basic `login:password` (both non-empty); no separate Password option.
 - Target SemVer kept at **2.4.2** (develop Patch from `v2.4.1`); owner may cut `release/*` Minor **2.5.0** if preferred for the breaking surface.
 
 ---
@@ -82,6 +79,7 @@
 
 | # | Суть |
 |---|---|
+| ✅ #H4 ProstorSms ApiKey login:password | Documented + validate both sides; Basic encodes pair as-is |
 | ✅ #H3 BREAKING From 2.4.1→2.4.2 | Documented SMS contract, masking NS, Telegram enum NS, Apache license |
 | ✅ #M2 CHANGELOG v2.4.2 | English section for library / license / tests / docs / tooling |
 | ✅ #M3 Telegram AddTelegramSender DI | Options + scoped `ITelegramSenderService` |
@@ -106,11 +104,10 @@
 
 1. **H6** — Telegram `PublishToTelegramChannel` return codes.
 2. **H7** — Telegram `SplitToLines` / 4096 chunking (data loss).
-3. **H4** — ProstorSms Basic login:password credential.
-4. **H5** — Messaggio parse success body / message id.
-5. **H1** — nuspec `LICENSE` → `LICENSE.md`.
-6. **H2** — commit untracked provider/Telegram tests.
-7. **M1** — `releaseNotes` → CHANGELOG / BREAKING links.
-8. **L1–L2** — по желанию до/после PR.
+3. **H5** — Messaggio parse success body / message id.
+4. **H1** — nuspec `LICENSE` → `LICENSE.md`.
+5. **H2** — commit untracked provider/Telegram tests.
+6. **M1** — `releaseNotes` → CHANGELOG / BREAKING links.
+7. **L1–L2** — по желанию до/после PR.
 
 Кросс-версионный backlog: [`TO-DO.md`](TO-DO.md) (L3: missing CHANGELOG `v2.4.1`).

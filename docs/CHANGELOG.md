@@ -9,6 +9,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Mes
 ### Library
 
 - SMS: migrated ProstorSms, SmsTo, Messaggio, and Intistele onto `ISmsProvider` / `AddSmsSender` (unified with Telnyx and SMSClub).
+- SMS: ProstorSms `ApiKey` must be Basic `login:password` (both sides validated); encodes the pair as-is.
 - SMS: replaced `ISmsProvider.Name` with `GetProviderKind()` returning `SmsProviderEnum`; typed `MessagingSmsOptions` (`DefaultProvider`, `CountryProviders`, `Providers`) and added provider `Api` endpoint setting.
 - SMS: renamed `SmsClubSmsProvider` → `SMSClubSmsProvider`.
 - Telegram: added `AddTelegramSender` DI, `TelegramOptions` / channels, and scoped `ITelegramSenderService`.

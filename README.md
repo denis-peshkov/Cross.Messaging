@@ -148,7 +148,7 @@ services.AddSmsSender(configuration);
       },
       "ProstorSms": {
         "Api": "https://api.prostor.example/send",
-        "ApiKey": "login",
+        "ApiKey": "login:password",
         "From": "SENDER"
       }
     }
@@ -162,7 +162,7 @@ Provider keys and values use `SmsProviderEnum` names (`Telnyx`, `SMSClub`, `Pros
 
 For SMSClub, `ApiKey` is the Bearer token and `From` is the alphanumeric sender name (`src_addr`).
 
-For ProstorSms / SmsTo / Messaggio / Intistele, `Api` is the provider HTTP endpoint URL, `ApiKey` is the auth credential (login / token), and `From` is the sender id.
+For ProstorSms / SmsTo / Messaggio / Intistele, `Api` is the provider HTTP endpoint URL and `From` is the sender id. For ProstorSms, `ApiKey` must be the Basic pair `login:password` (both sides non-empty). For SmsTo / Messaggio / Intistele, `ApiKey` is the provider token / credential.
 
 ### SMS segment length (SMSClub)
 

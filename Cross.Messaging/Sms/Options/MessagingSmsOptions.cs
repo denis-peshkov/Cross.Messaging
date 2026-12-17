@@ -34,6 +34,9 @@ public class MessagingSmsProviderOptions
     /// <summary>
     /// API key / bearer token / login credential used to authenticate with the provider.
     /// </summary>
+    /// <remarks>
+    /// For <c>ProstorSms</c>, this must be the Basic pair <c>login:password</c> (both sides non-empty).
+    /// </remarks>
     public string ApiKey { get; set; }
 
     /// <summary>
