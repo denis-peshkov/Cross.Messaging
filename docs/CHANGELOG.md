@@ -16,6 +16,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Mes
 - SMS: renamed `SmsClubSmsProvider` → `SMSClubSmsProvider`.
 - Telegram: added `AddTelegramSender` DI, `TelegramOptions` / channels, and scoped `ITelegramSenderService`.
 - Telegram: fixed `PublishToTelegramChannel` return codes (0 both · 1 only image · 2 nothing).
+- Telegram: split messages at 4096 decoded chars; oversized text uses `sendMessage` template then `editMessageText` per chunk.
 - Telegram: moved `TelegramChannelTypeEnum` to namespace `Cross.Messaging.Telegram.Enums`.
 - Common: moved email/phone masking to `Cross.Messaging.Common.Masking`.
 - Discord: added embed/message DTOs (no sender yet).

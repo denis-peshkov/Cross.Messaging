@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** —
 >
-> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H3 M1 L2.
+> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H2 M1 L2.
 
 **CodeRabbit:**
-- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open: C0 H3 M1 L2.
+- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open: C0 H2 M1 L2.
 
 **PR:** —
 
@@ -22,10 +22,6 @@
 ---
 
 ## Высокий (логика / licensing / auth model)
-
-### H7. Telegram SplitToLines drops overflow / wrong limit
-
-⬜ `SendAsync` URL-encodes then `SplitToLines(..., 15000)` — not ≤4096 decoded chars; overflow branch flushes line and **drops** `stringItem` (no carry). Prefer line/word boundaries; split oversized segments; encode per chunk.
 
 ### H1. nuspec packs missing `LICENSE`
 
@@ -63,6 +59,7 @@
 - SMS `Providers` dictionary typed as `Dictionary<SmsProviderEnum, …>`; host JSON/config keys remain enum names (case-insensitive parse).
 - License switch MIT → Apache 2.0 is intentional for this release (see BREAKING).
 - ProstorSms `ApiKey` = Basic `login:password` (both non-empty); no separate Password option.
+- Oversized Telegram text: create template via `sendMessage`, then `editMessageText` per ≤4096 chunk (create vs edit differ for HTML/length).
 - Target SemVer kept at **2.4.2** (develop Patch from `v2.4.1`); owner may cut `release/*` Minor **2.5.0** if preferred for the breaking surface.
 
 ---
@@ -71,6 +68,7 @@
 
 | # | Суть |
 |---|---|
+| ✅ #H7 Telegram split 4096 + template then edit | Decoded chunks; sendMessage stub → editMessageText for oversized |
 | ✅ #H6 Telegram PublishToTelegramChannel return codes | 0 both · 1 only image · 2 nothing; picture then message |
 | ✅ #H5 Messaggio parse message_id / recipient error | HTTP 2xx JSON: return message_id; throw on error entry |
 | ✅ #H4 ProstorSms ApiKey login:password | Documented + validate both sides; Basic encodes pair as-is |
@@ -96,10 +94,9 @@
 
 ## Приоритет фиксов
 
-1. **H7** — Telegram `SplitToLines` / 4096 chunking (data loss).
-2. **H1** — nuspec `LICENSE` → `LICENSE.md`.
-3. **H2** — commit untracked provider/Telegram tests.
-4. **M1** — `releaseNotes` → CHANGELOG / BREAKING links.
-5. **L1–L2** — по желанию до/после PR.
+1. **H1** — nuspec `LICENSE` → `LICENSE.md`.
+2. **H2** — commit untracked provider/Telegram tests.
+3. **M1** — `releaseNotes` → CHANGELOG / BREAKING links.
+4. **L1–L2** — по желанию до/после PR.
 
 Кросс-версионный backlog: [`TO-DO.md`](TO-DO.md) (L3: missing CHANGELOG `v2.4.1`).
