@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** —
 >
-> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H0 M1 L2.
+> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H0 M0 L1.
 
 **CodeRabbit:**
-- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open: C0 H0 M1 L2.
+- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open: C0 H0 M0 L1.
 
 **PR:** —
 
@@ -27,17 +27,9 @@
 
 ## Средний (противоречия / баги контрактов)
 
-### M1. nuspec `releaseNotes` still inline historical dump
-
-⬜ `releaseNotes` в `config.nuspec` — старые bullets (Bcc / priority), не ссылки на [`CHANGELOG.md`](CHANGELOG.md) / [`BREAKING.md`](BREAKING.md) для 2.4.2.
-
 ---
 
 ## Низкий (техдолг / несогласованности)
-
-### L1. GitVersion `next-version: 2.0.0` stale
-
-⬜ Floor в `GitVersion.yml` ниже уже опубликованных `v2.4.x`; на поведение с тегами почти не влияет, но путает читателей — поднять или задокументировать.
 
 ### L2. Local `origin` still `Cross.Notification.git`
 
@@ -52,6 +44,7 @@
 - License switch MIT → Apache 2.0 is intentional for this release (see BREAKING).
 - ProstorSms `ApiKey` = Basic `login:password` (both non-empty); no separate Password option.
 - Oversized Telegram text: create template via `sendMessage`, then `editMessageText` per ≤4096 chunk (create vs edit differ for HTML/length).
+- GitVersion `next-version: 2.0.0` left as floor; published tags (`v2.4.x`) dominate SemVer — cosmetic only.
 - Target SemVer kept at **2.4.2** (develop Patch from `v2.4.1`); owner may cut `release/*` Minor **2.5.0** if preferred for the breaking surface.
 
 ---
@@ -60,6 +53,8 @@
 
 | # | Суть |
 |---|---|
+| ✅ #L1 GitVersion next-version 2.0.0 floor | dismissed: tags dominate; floor left as-is |
+| ✅ #M1 nuspec releaseNotes → docs links | CHANGELOG.md + BREAKING.md (no inline historical dump) |
 | ✅ #H2 SMS/Telegram provider tests tracked | Provider + Telegram Extensions/Options/Services tests in git |
 | ✅ #H1 nuspec LICENSE.md pack path | `<file src="../LICENSE.md" target="LICENSE.md" />` matches metadata |
 | ✅ #H7 Telegram split 4096 + template then edit | Decoded chunks; sendMessage stub → editMessageText for oversized |
@@ -88,7 +83,6 @@
 
 ## Приоритет фиксов
 
-1. **M1** — `releaseNotes` → CHANGELOG / BREAKING links.
-2. **L1–L2** — по желанию до/после PR.
+1. **L2** — optional: `git remote set-url` → Cross.Messaging.
 
 Кросс-версионный backlog: [`TO-DO.md`](TO-DO.md) (L3: missing CHANGELOG `v2.4.1`).
