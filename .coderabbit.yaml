@@ -48,7 +48,7 @@ reviews:
         applies; tests may suppress CA2007 via NoWarn.
     - path: "**/*.{csproj,nuspec}"
       instructions: |
-        Prefer findings on multi-targeting (netstandard2.1, net6.0–net10.0):
+        Prefer findings on multi-targeting (netstandard2.1, net6.0–net11.0):
         TargetFrameworks / lib groups / dependency groups must stay aligned
         between Cross.Messaging.csproj and config.nuspec. Flag missing LICENSE.md
         or stale releaseNotes links to CHANGELOG / BREAKING.

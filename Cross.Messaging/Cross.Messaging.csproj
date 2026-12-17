@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>netstandard2.1;net6.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>netstandard2.1;net6.0;net7.0;net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
     <LangVersion>11</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
@@ -83,6 +83,18 @@
     <MicrosoftExtensionsOptions>10.0.7</MicrosoftExtensionsOptions>
     <MicrosoftExtensionsOptionsConfigurationExtensions>10.0.7</MicrosoftExtensionsOptionsConfigurationExtensions>
     <SystemTextJson>10.0.7</SystemTextJson>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <MailKit>4.16.0</MailKit>
+    <MicrosoftAspNetCoreHttpAbstractions>2.3.0</MicrosoftAspNetCoreHttpAbstractions>
+    <MicrosoftExtensionsConfiguration>11.0.1</MicrosoftExtensionsConfiguration>
+    <MicrosoftExtensionsDependencyInjectionAbstractions>11.0.1</MicrosoftExtensionsDependencyInjectionAbstractions>
+    <MicrosoftExtensionsHttp>11.0.1</MicrosoftExtensionsHttp>
+    <MicrosoftExtensionsLoggingAbstractions>11.0.1</MicrosoftExtensionsLoggingAbstractions>
+    <MicrosoftExtensionsOptions>11.0.1</MicrosoftExtensionsOptions>
+    <MicrosoftExtensionsOptionsConfigurationExtensions>11.0.1</MicrosoftExtensionsOptionsConfigurationExtensions>
+    <SystemTextJson>11.0.1</SystemTextJson>
   </PropertyGroup>
 
   <ItemGroup>

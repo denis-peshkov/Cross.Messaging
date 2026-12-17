@@ -13,6 +13,8 @@
 ![Activity](https://img.shields.io/github/commit-activity/m/denis-peshkov/Cross.Messaging)
 ![Activity](https://img.shields.io/github/commit-activity/y/denis-peshkov/Cross.Messaging)
 
+![TFM](https://img.shields.io/badge/TFM-netstandard2.1%20%7C%20net6.0%20%7C%20net7.0%20%7C%20net8.0%20%7C%20net9.0%20%7C%20net10.0%20%7C%20net11.0-512BD4)
+
 # Cross.Messaging
 
 A set of libraries for sending messages across multiple channels.
@@ -24,7 +26,7 @@ Current focus:
 - Viber (`Cross.Messaging.Viber.*`)
 - WatsApp (`Cross.Messaging.WatsApp.*`)
 
-**Supported targets:** .NET Standard 2.1, .NET 6, .NET 7, .NET 8, .NET 9, .NET 10
+**Supported targets:** .NET Standard 2.1, .NET 6, .NET 7, .NET 8, .NET 9, .NET 10, .NET 11
 
 ## Install NuGet package
 

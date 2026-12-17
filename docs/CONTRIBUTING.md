@@ -30,7 +30,7 @@ Thank you for your interest in the project.
 - Telegram (`AddTelegramSender`, `ITelegramSenderService`, `MessagingTelegram`);
 - Shared helpers (e.g. `Cross.Messaging.Common.Masking`) and Discord embed DTO stubs.
 
-Supported TFMs: **netstandard2.1**, **net6.0**–**net10.0**.
+Supported TFMs: **netstandard2.1**, **net6.0**–**net11.0**.
 
 ---
 
