@@ -8,12 +8,12 @@ public sealed class SmsExtensionsTests
         var d = new Dictionary<string, string?>
         {
             [$"{MessagingSmsOptions.SectionName}:DefaultProvider"] = "Telnyx",
-            [$"{MessagingSmsOptions.SectionName}:CountryProviders:RO"] = "SMSClub",
+            [$"{MessagingSmsOptions.SectionName}:CountryProviders:RO"] = "SmsClub",
             [$"{MessagingSmsOptions.SectionName}:Providers:Telnyx:ApiKey"] = "KEY",
             [$"{MessagingSmsOptions.SectionName}:Providers:Telnyx:From"] = "+15551234567",
             [$"{MessagingSmsOptions.SectionName}:Providers:Telnyx:MessagingProfileId"] = "",
-            [$"{MessagingSmsOptions.SectionName}:Providers:SMSClub:ApiKey"] = "TOKEN",
-            [$"{MessagingSmsOptions.SectionName}:Providers:SMSClub:From"] = "MySender",
+            [$"{MessagingSmsOptions.SectionName}:Providers:SmsClub:ApiKey"] = "TOKEN",
+            [$"{MessagingSmsOptions.SectionName}:Providers:SmsClub:From"] = "MySender",
         };
         extra?.Invoke(d);
         return new ConfigurationBuilder().AddInMemoryCollection(d).Build();
@@ -31,15 +31,15 @@ public sealed class SmsExtensionsTests
         var senderDescriptor = services.FirstOrDefault(x => x.ServiceType == typeof(ISmsSenderService));
 
         returned.Should().BeSameAs(services);
-        options.DefaultProvider.Should().Be("Telnyx");
-        options.CountryProviders.Should().ContainKey("RO").WhoseValue.Should().Be("SMSClub");
+        options.DefaultProvider.Should().Be(SmsProviderEnum.Telnyx);
+        options.CountryProviders.Should().ContainKey("RO").WhoseValue.Should().Be(SmsProviderEnum.SMSClub);
         options.CountryProviders.Should().HaveCount(1);
-        options.Providers.Should().ContainKey("Telnyx");
-        options.Providers["Telnyx"].ApiKey.Should().Be("KEY");
-        options.Providers["Telnyx"].From.Should().Be("+15551234567");
-        options.Providers.Should().ContainKey("SMSClub");
-        options.Providers["SMSClub"].ApiKey.Should().Be("TOKEN");
-        options.Providers["SMSClub"].From.Should().Be("MySender");
+        options.Providers.Should().ContainKey(SmsProviderEnum.Telnyx);
+        options.Providers[SmsProviderEnum.Telnyx].ApiKey.Should().Be("KEY");
+        options.Providers[SmsProviderEnum.Telnyx].From.Should().Be("+15551234567");
+        options.Providers.Should().ContainKey(SmsProviderEnum.SMSClub);
+        options.Providers[SmsProviderEnum.SMSClub].ApiKey.Should().Be("TOKEN");
+        options.Providers[SmsProviderEnum.SMSClub].From.Should().Be("MySender");
         senderDescriptor.Should().NotBeNull();
         senderDescriptor!.ImplementationType.Should().Be(typeof(SmsSenderService));
     }
@@ -93,7 +93,11 @@ public sealed class SmsExtensionsTests
         using var scope = provider.CreateScope();
         var smsProviders = scope.ServiceProvider.GetServices<ISmsProvider>().ToList();
 
-        smsProviders.Select(p => p.Name).Should().BeEquivalentTo("Telnyx", "SMSClub");
+        smsProviders.Select(p => p.GetProviderKind()).Should().BeEquivalentTo(new[]
+        {
+            SmsProviderEnum.Telnyx,
+            SmsProviderEnum.SMSClub,
+        });
     }
 
     [Test]
@@ -114,8 +118,8 @@ public sealed class SmsExtensionsTests
         var smsProviders = scope.ServiceProvider.GetServices<ISmsProvider>().ToList();
 
         smsProviders.Should().ContainSingle();
-        smsProviders[0].Name.Should().Be("Telnyx");
-        services.Any(s => s.ServiceType == typeof(SmsClubSmsProvider)).Should().BeFalse();
+        smsProviders[0].GetProviderKind().Should().Be(SmsProviderEnum.Telnyx);
+        services.Any(s => s.ServiceType == typeof(SMSClubSmsProvider)).Should().BeFalse();
     }
 
     [Test]
@@ -123,7 +127,7 @@ public sealed class SmsExtensionsTests
     {
         var config = BuildConfig(d =>
         {
-            d[$"{MessagingSmsOptions.SectionName}:DefaultProvider"] = "SMSClub";
+            d[$"{MessagingSmsOptions.SectionName}:DefaultProvider"] = "SmsClub";
             d.Remove($"{MessagingSmsOptions.SectionName}:CountryProviders:RO");
         });
 
@@ -137,7 +141,7 @@ public sealed class SmsExtensionsTests
         var smsProviders = scope.ServiceProvider.GetServices<ISmsProvider>().ToList();
 
         smsProviders.Should().ContainSingle();
-        smsProviders[0].Name.Should().Be("SMSClub");
+        smsProviders[0].GetProviderKind().Should().Be(SmsProviderEnum.SMSClub);
         services.Any(s => s.ServiceType == typeof(TelnyxSmsProvider)).Should().BeFalse();
     }
 
@@ -146,7 +150,7 @@ public sealed class SmsExtensionsTests
     {
         var config = BuildConfig(d =>
         {
-            var keys = d.Keys.Where(k => k.Contains(":Providers:SMSClub:", StringComparison.Ordinal)).ToList();
+            var keys = d.Keys.Where(k => k.Contains(":Providers:SmsClub:", StringComparison.Ordinal)).ToList();
             foreach (var key in keys)
             {
                 d.Remove(key);
@@ -163,8 +167,8 @@ public sealed class SmsExtensionsTests
         var smsProviders = scope.ServiceProvider.GetServices<ISmsProvider>().ToList();
 
         smsProviders.Should().ContainSingle();
-        smsProviders[0].Name.Should().Be("Telnyx");
-        services.Any(s => s.ServiceType == typeof(SmsClubSmsProvider)).Should().BeFalse();
+        smsProviders[0].GetProviderKind().Should().Be(SmsProviderEnum.Telnyx);
+        services.Any(s => s.ServiceType == typeof(SMSClubSmsProvider)).Should().BeFalse();
     }
 
     [Test]
@@ -184,9 +188,8 @@ public sealed class SmsExtensionsTests
         using var scope = provider.CreateScope();
         var smsProviders = scope.ServiceProvider.GetServices<ISmsProvider>().ToList();
 
-        // SMSClub remains under Providers but is not referenced → not registered.
         smsProviders.Should().ContainSingle();
-        smsProviders[0].Name.Should().Be("Telnyx");
-        services.Any(s => s.ServiceType == typeof(SmsClubSmsProvider)).Should().BeFalse();
+        smsProviders[0].GetProviderKind().Should().Be(SmsProviderEnum.Telnyx);
+        services.Any(s => s.ServiceType == typeof(SMSClubSmsProvider)).Should().BeFalse();
     }
 }

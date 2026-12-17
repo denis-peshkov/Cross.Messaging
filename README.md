@@ -134,7 +134,7 @@ services.AddSmsSender(configuration);
   "MessagingSms": {
     "DefaultProvider": "Telnyx",
     "CountryProviders": {
-      "RO": "SMSClub"
+      "RO": "SmsClub"
     },
     "Providers": {
       "Telnyx": {
@@ -145,15 +145,24 @@ services.AddSmsSender(configuration);
       "SMSClub": {
         "ApiKey": "TOKEN",
         "From": "MySender"
+      },
+      "ProstorSms": {
+        "Api": "https://api.prostor.example/send",
+        "ApiKey": "login",
+        "From": "SENDER"
       }
     }
   }
 }
 ```
 
+Provider keys and values use `SmsProviderEnum` names (`Telnyx`, `SMSClub`, `ProstorSms`, `SmsTo`, `Messaggio`, `Intistele`, …).
+
 `MessagingProfileId` is optional and used for Telnyx modes that require a messaging profile (for example number pool / alphanumeric sender).
 
 For SMSClub, `ApiKey` is the Bearer token and `From` is the alphanumeric sender name (`src_addr`).
+
+For ProstorSms / SmsTo / Messaggio / Intistele, `Api` is the provider HTTP endpoint URL, `ApiKey` is the auth credential (login / token), and `From` is the sender id.
 
 ### SMS segment length (SMSClub)
 

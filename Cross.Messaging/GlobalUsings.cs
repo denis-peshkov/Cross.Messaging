@@ -2,6 +2,7 @@
 
 global using System;
 global using System.Collections.Generic;
+global using System.Diagnostics.CodeAnalysis;
 global using System.IO;
 global using System.Linq;
 global using System.Net;
@@ -32,11 +33,8 @@ global using Microsoft.Extensions.Options;
 global using MimeKit;
 global using System.Globalization;
 global using Cross.Messaging.Discord.Dtos;
+global using Cross.Messaging.Sms.Enums;
 global using Cross.Messaging.Telegram.Enums;
 global using Cross.Messaging.Telegram.Options;
 global using Cross.Messaging.Telegram.Services;
-global using Cross.Messaging.Sms.Legacy.Enums;
-global using Cross.Messaging.Sms.Legacy.Options;
-global using Cross.Messaging.Sms.Legacy.Providers;
-global using Cross.Messaging.Sms.Legacy.Extensions;
 global using Cross.Messaging.Telegram.Extensions;

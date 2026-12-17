@@ -6,7 +6,7 @@
 public sealed class TelnyxSmsProvider : ISmsProvider
 {
     /// <inheritdoc />
-    public string Name => "Telnyx";
+    public SmsProviderEnum GetProviderKind() => SmsProviderEnum.Telnyx;
 
     /// <inheritdoc />
     public async Task<string> SendAsync(

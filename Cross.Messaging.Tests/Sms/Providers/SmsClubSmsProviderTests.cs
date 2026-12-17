@@ -4,11 +4,11 @@
 public sealed class SmsClubSmsProviderTests
 {
     [Test]
-    public void Name_ShouldBeSmsClub()
+    public void GetProviderKind_ShouldBeSmsClub()
     {
-        var sut = new SmsClubSmsProvider(new HttpClient());
+        var sut = new SMSClubSmsProvider(new HttpClient());
 
-        sut.Name.Should().Be("SMSClub");
+        sut.GetProviderKind().Should().Be(SmsProviderEnum.SMSClub);
     }
 
     [Test]
@@ -38,7 +38,7 @@ public sealed class SmsClubSmsProviderTests
             });
 
         var http = new HttpClient(handler.Object) { BaseAddress = new Uri("https://im.smsclub.mobi/") };
-        var sut = new SmsClubSmsProvider(http);
+        var sut = new SMSClubSmsProvider(http);
         var options = new MessagingSmsProviderOptions
         {
             ApiKey = "TOKEN",
@@ -73,7 +73,7 @@ public sealed class SmsClubSmsProviderTests
                 Content = new StringContent("""{"error":"unauthorized"}"""),
             });
 
-        var sut = new SmsClubSmsProvider(new HttpClient(handler.Object)
+        var sut = new SMSClubSmsProvider(new HttpClient(handler.Object)
         {
             BaseAddress = new Uri("https://im.smsclub.mobi/"),
         });
@@ -105,7 +105,7 @@ public sealed class SmsClubSmsProviderTests
                     """{"success_request":{"add_info":{"src_addr":"Sender name is incorrect"}}}"""),
             });
 
-        var sut = new SmsClubSmsProvider(new HttpClient(handler.Object)
+        var sut = new SMSClubSmsProvider(new HttpClient(handler.Object)
         {
             BaseAddress = new Uri("https://im.smsclub.mobi/"),
         });
@@ -138,7 +138,7 @@ public sealed class SmsClubSmsProviderTests
                     """{"success_request":{"add_info":{"40721234567":"Number is blacklisted"}}}"""),
             });
 
-        var sut = new SmsClubSmsProvider(new HttpClient(handler.Object)
+        var sut = new SMSClubSmsProvider(new HttpClient(handler.Object)
         {
             BaseAddress = new Uri("https://im.smsclub.mobi/"),
         });
@@ -170,7 +170,7 @@ public sealed class SmsClubSmsProviderTests
                 Content = new StringContent("""{"success_request":{}}"""),
             });
 
-        var sut = new SmsClubSmsProvider(new HttpClient(handler.Object)
+        var sut = new SMSClubSmsProvider(new HttpClient(handler.Object)
         {
             BaseAddress = new Uri("https://im.smsclub.mobi/"),
         });
@@ -189,7 +189,7 @@ public sealed class SmsClubSmsProviderTests
     [Test]
     public async Task SendAsync_WhenApiKeyMissing_ThrowsInvalidOperationException()
     {
-        var sut = new SmsClubSmsProvider(new HttpClient());
+        var sut = new SMSClubSmsProvider(new HttpClient());
         var options = new MessagingSmsProviderOptions { From = "MySender" };
 
         var act = () => sut.SendAsync("+40721234567", "hello", options, CancellationToken.None);
@@ -201,7 +201,7 @@ public sealed class SmsClubSmsProviderTests
     [Test]
     public async Task SendAsync_WhenOptionsNull_ThrowsArgumentNullException()
     {
-        var sut = new SmsClubSmsProvider(new HttpClient());
+        var sut = new SMSClubSmsProvider(new HttpClient());
 
         var act = () => sut.SendAsync("+40721234567", "hello", null!, CancellationToken.None);
 
@@ -212,7 +212,7 @@ public sealed class SmsClubSmsProviderTests
     [Test]
     public async Task SendAsync_WhenFromMissing_ThrowsInvalidOperationException()
     {
-        var sut = new SmsClubSmsProvider(new HttpClient());
+        var sut = new SMSClubSmsProvider(new HttpClient());
         var options = new MessagingSmsProviderOptions { ApiKey = "TOKEN" };
 
         var act = () => sut.SendAsync("+40721234567", "hello", options, CancellationToken.None);
@@ -235,7 +235,7 @@ public sealed class SmsClubSmsProviderTests
                 Content = new StringContent("{not-json", Encoding.UTF8, "application/json"),
             });
 
-        var sut = new SmsClubSmsProvider(new HttpClient(handler.Object)
+        var sut = new SMSClubSmsProvider(new HttpClient(handler.Object)
         {
             BaseAddress = new Uri("https://im.smsclub.mobi/"),
         });
@@ -265,7 +265,7 @@ public sealed class SmsClubSmsProviderTests
                 Content = new StringContent(string.Empty),
             });
 
-        var sut = new SmsClubSmsProvider(new HttpClient(handler.Object)
+        var sut = new SMSClubSmsProvider(new HttpClient(handler.Object)
         {
             BaseAddress = new Uri("https://im.smsclub.mobi/"),
         });

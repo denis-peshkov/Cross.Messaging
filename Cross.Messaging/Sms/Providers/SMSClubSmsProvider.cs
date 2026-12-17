@@ -3,10 +3,13 @@
 /// <summary>
 /// SMSClub JSON API SMS provider.
 /// </summary>
-public sealed class SmsClubSmsProvider : ISmsProvider
+#pragma warning disable S101
+// ReSharper disable once InconsistentNaming
+public sealed class SMSClubSmsProvider : ISmsProvider
+#pragma warning restore S101
 {
     /// <inheritdoc />
-    public string Name => "SMSClub";
+    public SmsProviderEnum GetProviderKind() => SmsProviderEnum.SMSClub;
 
     /// <inheritdoc />
     public async Task<string> SendAsync(
@@ -109,10 +112,10 @@ public sealed class SmsClubSmsProvider : ISmsProvider
     private readonly HttpClient _httpClient;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="SmsClubSmsProvider" /> class.
+    /// Initializes a new instance of the <see cref="SMSClubSmsProvider" /> class.
     /// </summary>
     /// <param name="httpClient">HTTP client used to call SMSClub API.</param>
-    public SmsClubSmsProvider(HttpClient httpClient)
+    public SMSClubSmsProvider(HttpClient httpClient)
     {
         _httpClient = httpClient ?? throw new ArgumentNullException(nameof(httpClient));
         if (_httpClient.BaseAddress is null)

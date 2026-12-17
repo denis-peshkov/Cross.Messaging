@@ -27,6 +27,6 @@ public sealed class ServiceContractsTests
     [Test]
     public void SmsClubSmsProvider_ShouldBeAssignableToISmsProvider()
     {
-        typeof(SmsClubSmsProvider).IsAssignableTo(typeof(ISmsProvider)).Should().BeTrue();
+        typeof(SMSClubSmsProvider).IsAssignableTo(typeof(ISmsProvider)).Should().BeTrue();
     }
 }

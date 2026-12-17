@@ -1,7 +1,5 @@
 ﻿namespace Cross.Messaging.Telegram.Extensions;
 
-using Cross.Messaging.Telegram.Services;
-
 /// <summary>
 /// DI registration for Telegram sender.
 /// </summary>
