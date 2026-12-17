@@ -81,7 +81,7 @@ jobs:
             -p:InformationalVersion="${GitVersion_InformationalVersion}" \
             -p:Company="Denis Peshkov" \
             -p:Product="Cross.Messaging" \
-            -p:Description="Cross.Messaging: helpers and services for sending notifications (email and SMS) and Telegram-related types with DI-friendly configuration." \
+            -p:Description="Cross.Messaging: helpers and services for email and SMS and Telegram with DI-friendly configuration." \
             -p:RepositoryUrl="https://github.com/denis-peshkov/Cross.Messaging.git" \
             -p:RepositoryType=git \
             -p:CLSCompliant=true \

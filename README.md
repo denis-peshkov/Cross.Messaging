@@ -263,3 +263,7 @@ dotnet test Cross.Messaging.Tests/Cross.Messaging.Tests.csproj \
 ## Release notes
 
 See [docs/CHANGELOG.md](docs/CHANGELOG.md). Breaking changes: [docs/BREAKING.md](docs/BREAKING.md).
+
+## Contributing
+
+Contribution is welcomed. See [CONTRIBUTING.md](docs/CONTRIBUTING.md). If you open a PR, please include tests for the changed behavior.

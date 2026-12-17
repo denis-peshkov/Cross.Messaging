@@ -37,25 +37,27 @@ reviews:
         it again — treat it as tracked outside this PR. Prefer new issues only.
     - path: "**/*.cs"
       instructions: |
-        Prefer findings on AddCrossEventBus / IEventBusBuilder, IEventBus /
-        EventBusService / enrichers, IEventBusTransport, RabbitMQ and Azure
-        Service Bus providers, outbox (IntegrationEventLog / UseOutbox), and
-        hosted subscription. Flag stale XML remarks and wrong registration order.
-        Require XML docs only on public host-facing contracts. Do not require
-        docstrings/XML on internal helpers or private members.
-        Library code must use ConfigureAwait(false) where CA2007 applies;
-        tests may suppress CA2007 via NoWarn.
+        Prefer findings on AddEmailSender / AddSmsSender / AddTelegramSender,
+        IEmailSenderService / ISmsSenderService / ITelegramSenderService,
+        MessagingEmail / MessagingSms / MessagingTelegram options, SMS providers
+        (Telnyx, SMSClub, ProstorSms, SMSto, Messaggio, IntisTele), Telegram
+        chunking/edit flow, and Common.Masking. Flag secrets in logs/samples and
+        wrong DI registration. Require XML docs only on public host-facing
+        contracts. Do not require docstrings/XML on internal helpers or private
+        members. Library code must use ConfigureAwait(false) where CA2007
+        applies; tests may suppress CA2007 via NoWarn.
     - path: "**/*.{csproj,nuspec}"
       instructions: |
-        Prefer findings on multi-targeting (net7.0–net11.0): TargetFrameworks /
-        lib groups / dependency groups must stay aligned between each package
-        .csproj and its config.nuspec. Sibling Cross.EventBus.* PackageReference
-        versions must stay aligned across projects when bumped.
+        Prefer findings on multi-targeting (netstandard2.1, net6.0–net10.0):
+        TargetFrameworks / lib groups / dependency groups must stay aligned
+        between Cross.Messaging.csproj and config.nuspec. Flag missing LICENSE.md
+        or stale releaseNotes links to CHANGELOG / BREAKING.
     - path: "**/*Tests*/**"
       instructions: |
         Do not require docstrings or XML documentation on tests. Prefer asserting
-        behavior and contracts over style/doc nits. Prefer integration coverage
-        when registration, transports, or outbox change — not only direct calls.
+        behavior and contracts over style/doc nits. Prefer coverage when DI
+        registration, provider send paths, or Telegram chunking change — not
+        only direct calls.
     - path: ".cursor/**"
       instructions: |
         Skills and Cursor rules may use Russian section names / bilingual docs by design.
