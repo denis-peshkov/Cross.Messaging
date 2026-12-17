@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** —
 >
-> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H2 M1 L2.
+> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H1 M1 L2.
 
 **CodeRabbit:**
-- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open: C0 H2 M1 L2.
+- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open: C0 H1 M1 L2.
 
 **PR:** —
 
@@ -22,10 +22,6 @@
 ---
 
 ## Высокий (логика / licensing / auth model)
-
-### H1. nuspec packs missing `LICENSE`
-
-⬜ `config.nuspec` `<file src="../LICENSE" target="LICENSE" />` — файла `LICENSE` нет (остался `LICENSE.md`). Pack/NuGet license asset сломается. Исправить путь/`target` под Apache file.
 
 ### H2. Untracked SMS/Telegram provider tests
 
@@ -68,6 +64,7 @@
 
 | # | Суть |
 |---|---|
+| ✅ #H1 nuspec LICENSE.md pack path | `<file src="../LICENSE.md" target="LICENSE.md" />` matches metadata |
 | ✅ #H7 Telegram split 4096 + template then edit | Decoded chunks; sendMessage stub → editMessageText for oversized |
 | ✅ #H6 Telegram PublishToTelegramChannel return codes | 0 both · 1 only image · 2 nothing; picture then message |
 | ✅ #H5 Messaggio parse message_id / recipient error | HTTP 2xx JSON: return message_id; throw on error entry |
@@ -94,9 +91,8 @@
 
 ## Приоритет фиксов
 
-1. **H1** — nuspec `LICENSE` → `LICENSE.md`.
-2. **H2** — commit untracked provider/Telegram tests.
-3. **M1** — `releaseNotes` → CHANGELOG / BREAKING links.
-4. **L1–L2** — по желанию до/после PR.
+1. **H2** — commit untracked provider/Telegram tests.
+2. **M1** — `releaseNotes` → CHANGELOG / BREAKING links.
+3. **L1–L2** — по желанию до/после PR.
 
 Кросс-версионный backlog: [`TO-DO.md`](TO-DO.md) (L3: missing CHANGELOG `v2.4.1`).

@@ -24,7 +24,7 @@ Published versions: [GitHub Releases](https://github.com/denis-peshkov/Cross.Mes
 
 ### Packaging / license
 
-- License: replaced MIT (`LICENSE`) with Apache 2.0 (`LICENSE.md`).
+- License: replaced MIT (`LICENSE`) with Apache 2.0 (`LICENSE.md`); nuspec packs `LICENSE.md`.
 
 ### Tests
 

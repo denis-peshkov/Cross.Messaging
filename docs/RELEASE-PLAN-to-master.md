@@ -12,7 +12,7 @@
 > **Maintenance:** `node .cursor/skills/release-plan/scripts/release-plan-to-master.mjs --write`
 > **Note:** local `origin` URL still points at `Cross.Notification.git`; GitHub canonical repo is [denis-peshkov/Cross.Messaging](https://github.com/denis-peshkov/Cross.Messaging).
 
-**Change summary:** **29** items — ✅ **8** (28%) · 🟨 **5** (17%) · ⬜ **14** (48%) · ❌ **2** (7%)
+**Change summary:** **29** items — ✅ **9** (31%) · 🟨 **6** (21%) · ⬜ **14** (48%) · ❌ **0** (0%)
 
 ---
 
@@ -93,7 +93,7 @@
 
 | # | Item | Status |
 |---|---|---|
-| N1 | `config.nuspec` metadata | ❌ `../LICENSE` missing (#H1); `releaseNotes` not doc-linked (#M1) |
+| N1 | `config.nuspec` metadata | 🟨 LICENSE.md packed (#H1); `releaseNotes` still inline (#M1) |
 | N2 | Secret `TAGTOKEN` / NuGet publish creds | ⬜ проверить перед publish |
 | N3 | Tag + NuGet push from CI | ⬜ нет `v2.4.2` |
 | N4 | GitHub Release notes | ⬜ после tag |
@@ -114,11 +114,11 @@
 
 | # | Item | Status |
 |---|---|---|
-| G1 | Go / No-Go recorded | 🟨 **No-Go** — H1 pack LICENSE, H2 tests, M1 releaseNotes, CI/PR |
+| G1 | Go / No-Go recorded | 🟨 **No-Go** — H2 tests, M1 releaseNotes, CI/PR |
 | G2 | Publish blockers cleared | ⬜ H1 · H2 · M1 · Q1–Q4 |
 
 - **Date:** 2026-12-17
-- **Notes:** Version plan + BREAKING + CHANGELOG готовы. Blockers: nuspec `LICENSE` path, untracked tests, `releaseNotes` links, нет PR/CI.
+- **Notes:** Version plan + BREAKING + CHANGELOG готовы. Blockers: untracked tests (#H2), `releaseNotes` links (#M1), нет PR/CI.
 
 ---
 
@@ -134,7 +134,7 @@
 
 | # | Issue | Recommendation | Status |
 |---|---|---|---|
-| R1 | nuspec `../LICENSE` missing | Point at `LICENSE.md` before pack (#H1) | ❌ |
+| R1 | nuspec `../LICENSE` missing | Fixed → `LICENSE.md` (#H1) | ✅ |
 | R2 | Untracked tests | Commit provider + Telegram tests (#H2) | ⬜ |
 | R3 | Inline nuspec releaseNotes | Link CHANGELOG / BREAKING (#M1) | ⬜ |
 | R4 | Stale `origin` remote name | Optional `git remote set-url` (#L2) | 🟨 |
@@ -145,7 +145,7 @@
 ## 9. Recommended work order (release gate)
 
 - ✅ **1. Version + docs** — `RELEASE-PLAN-2.4.2` + `TO-DO` + CHANGELOG + BREAKING
-- ⬜ **2. Pack fixes** — H1 LICENSE path + M1 releaseNotes links
+- 🟨 **2. Pack fixes** — H1 LICENSE.md done; M1 releaseNotes links still open
 - ⬜ **3. Tests** — commit untracked provider/Telegram tests; green `dotnet test`
 - ⬜ **4. PR** — open PR (`BREAKING:` title) → `master` (owner) or `release/*`
 - ⬜ **5. Merge + tag** — CI green; merge → `master`; tag / NuGet only after merge
