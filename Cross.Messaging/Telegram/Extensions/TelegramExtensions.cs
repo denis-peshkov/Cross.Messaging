@@ -5,9 +5,17 @@
 /// </summary>
 public static class TelegramExtensions
 {
-    public static IServiceCollection AddTelegramSender(this IServiceCollection services)
+    /// <summary>
+    /// Registers Telegram sender services and binds <see cref="TelegramOptions" />.
+    /// </summary>
+    /// <param name="services">Application service collection.</param>
+    /// <param name="configuration">Application configuration source.</param>
+    /// <returns>The same <paramref name="services" /> instance for chaining.</returns>
+    public static IServiceCollection AddTelegramSender(this IServiceCollection services, IConfiguration configuration)
     {
-        services.TryAddSingleton<ITelegramSenderService, TelegramSenderService>();
+        services.Configure<TelegramOptions>(configuration.GetSection(TelegramOptions.SectionName));
+        services.TryAddScoped<ITelegramSenderService, TelegramSenderService>();
+
         return services;
     }
 }

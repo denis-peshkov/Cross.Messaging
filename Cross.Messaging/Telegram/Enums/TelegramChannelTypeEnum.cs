@@ -1,4 +1,4 @@
-namespace Cross.Messaging.Telegram.Enum;
+namespace Cross.Messaging.Telegram.Enums;
 
 /// <summary>
 /// Telegram channel/chat classification used by the messaging library.

@@ -177,6 +177,50 @@ Segment counts are the same across operators. Cyrillic / emoji / other UCS-2 cha
 
 Maximum supported length is **4 parts** (612 Latin / 268 Cyrillic). Prefer **≤ 3 parts**. For OTP, keep the body to **1 segment** (Latin ≤ 160, Cyrillic ≤ 70).
 
+### Register the Telegram sender in DI
+
+```csharp
+services.AddTelegramSender(configuration);
+```
+
+`AddTelegramSender`:
+- binds the `MessagingTelegram` configuration section to `TelegramOptions`
+- registers `ITelegramSenderService` -> `TelegramSenderService` (scoped)
+
+`Api` + `Token` are read from configuration (no need to pass options into each send call). Pass `channelId` (chat id or `@channel`); the bot must be an admin of that chat/channel. For photos, pass a **public image URL** (`sendPhoto`).
+
+Example:
+
+```csharp
+// ITelegramSenderService telegramSender + IOptions<TelegramOptions> telegramOptions
+var channelId = telegramOptions.Value.Channels.StandardId;
+
+await telegramSender.SendMessage(
+    msg: "Hello from Cross.Messaging",
+    channelId: channelId);
+
+await telegramSender.SendPicture(
+    picture: "https://example.com/image.png",
+    channelId: "-1001234567890");
+```
+
+### Sample Telegram configuration
+
+```json
+{
+  "MessagingTelegram": {
+    "Api": "https://api.telegram.org/bot",
+    "Token": "123456:ABC-DEF",
+    "Channels": {
+      "StandardId": "@my_channel",
+      "CorporateId": "-1001234567890"
+    }
+  }
+}
+```
+
+`Channels` is optional helper storage for the host; send methods still take `channelId` explicitly.
+
 ## Unit tests
 
 Tests use the **Given_When_Then** naming style:

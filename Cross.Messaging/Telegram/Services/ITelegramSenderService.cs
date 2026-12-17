@@ -3,47 +3,42 @@
 public interface ITelegramSenderService
 {
     /// <summary>
-    /// Опубликовать в Telegram-канале.
+    /// Publish to a Telegram channel.
     /// </summary>
-    /// <returns>0 - публикация прошла успешно, 1 - опубликовано только изображение, 2 - ничего не опубликовано</returns>
-    /// <param name="options">Опции</param>
-    /// <param name="channelId">Получатель</param>
-    /// <param name="post">Опубликовать для публикации</param>
-    /// <param name="picture">URL изображения для публикации</param>
-    public Task<int> PublishToTelegramChannel(TelegramOptions options, string channelId, string post, string picture);
+    /// <returns>0 — published successfully; 1 — only the image was published; 2 — nothing was published.</returns>
+    /// <param name="channelId">Recipient chat/channel id.</param>
+    /// <param name="post">Text to publish.</param>
+    /// <param name="picture">Image URL to publish.</param>
+    Task<int> PublishToTelegramChannel(string channelId, string post, string picture);
 
     /// <summary>
-    /// Отправить сообщение в Telegram-чат/channel
+    /// Send a message to a Telegram chat/channel.
     /// </summary>
-    /// <param name="options">Опции</param>
-    /// <param name="msg">Текст сообщения</param>
-    /// <param name="channelId">Получатель</param>
-    public Task<bool> SendMessage(TelegramOptions options, string msg, string channelId);
+    /// <param name="msg">Message text.</param>
+    /// <param name="channelId">Recipient chat/channel id.</param>
+    Task<bool> SendMessage(string msg, string channelId);
 
     /// <summary>
-    /// Отправить картинку в чат/канал Telegram
+    /// Send a picture to a Telegram chat/channel.
     /// </summary>
-    /// <param name="options">Опции</param>
-    /// <param name="picture">URL изображения для отправки</param>
-    /// <param name="channelId">Получатель</param>
-    public Task<bool> SendPicture(TelegramOptions options, string picture, string channelId);
+    /// <param name="picture">Image URL to send.</param>
+    /// <param name="channelId">Recipient chat/channel id.</param>
+    Task<bool> SendPicture(string picture, string channelId);
 
     /// <summary>
-    /// Отправить данные в чат/канал Telegram
+    /// Send data to a Telegram chat/channel.
     /// </summary>
-    /// <param name="options">Опции</param>
-    /// <param name="dataType">Тип данных (сообщение/картинка)</param>
-    /// <param name="channelId">Получатель</param>
-    /// <param name="data">Данные</param>
-    Task SendData(TelegramOptions options, DataTypeEnum dataType, string channelId, string data);
+    /// <param name="dataType">Data type (message/picture).</param>
+    /// <param name="channelId">Recipient chat/channel id.</param>
+    /// <param name="data">Payload.</param>
+    Task SendData(DataTypeEnum dataType, string channelId, string data);
 
     /// <summary>
-    ///
+    /// Send a message or picture via Telegram Bot API.
     /// </summary>
-    /// <param name="options">Опции</param>
-    /// <param name="dataType">Тип данных (сообщение/картинка)</param>
-    /// <param name="data">Данные</param>
-    /// <param name="channelId">Получатель</param>
-    /// <returns></returns>
-    Task<bool> SendAsync(TelegramOptions options, DataTypeEnum dataType, string data, string channelId);
+    /// <param name="dataType">Data type (message/picture).</param>
+    /// <param name="data">Payload.</param>
+    /// <param name="channelId">Recipient chat/channel id.</param>
+    /// <returns><see langword="true" /> when the send succeeded.</returns>
+    Task<bool> SendAsync(DataTypeEnum dataType, string data, string channelId);
 }
