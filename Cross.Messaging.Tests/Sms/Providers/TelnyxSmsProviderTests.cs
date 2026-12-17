@@ -4,11 +4,11 @@
 public sealed class TelnyxSmsProviderTests
 {
     [Test]
-    public void Name_ShouldBeTelnyx()
+    public void GetProviderKind_ShouldBeTelnyx()
     {
         var sut = new TelnyxSmsProvider(new HttpClient());
 
-        sut.Name.Should().Be("Telnyx");
+        sut.GetProviderKind().Should().Be(SmsProviderEnum.Telnyx);
     }
 
     [Test]

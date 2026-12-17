@@ -5,7 +5,7 @@ public class SmsSenderService : ISmsSenderService
 {
     private readonly ILogger<SmsSenderService> _logger;
     private readonly MessagingSmsOptions _options;
-    private readonly IReadOnlyDictionary<string, ISmsProvider> _providers;
+    private readonly IReadOnlyDictionary<SmsProviderEnum, ISmsProvider> _providers;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="SmsSenderService" /> class.
@@ -20,9 +20,7 @@ public class SmsSenderService : ISmsSenderService
     {
         _logger = logger;
         _options = options.Value;
-        _providers = providers
-            .Where(p => !string.IsNullOrWhiteSpace(p.Name))
-            .ToDictionary(p => p.Name, p => p, StringComparer.OrdinalIgnoreCase);
+        _providers = providers.ToDictionary(p => p.GetProviderKind(), p => p);
     }
 
     /// <inheritdoc />
@@ -38,28 +36,26 @@ public class SmsSenderService : ISmsSenderService
             throw new ArgumentException("Body is required.", nameof(body));
         }
 
-        var providerName = ResolveProviderName(destination);
-        if (string.IsNullOrWhiteSpace(providerName))
+        var providerType = ResolveProviderKind(destination);
+        if (providerType is null)
         {
-            throw new InvalidOperationException(
-                "SMS provider is not configured. Set MessagingSms:DefaultProvider or CountryProviders.");
+            throw new InvalidOperationException("SMS provider is not configured. Set MessagingSms:DefaultProvider or CountryProviders.");
         }
 
-        if (!_providers.TryGetValue(providerName, out var provider))
+        if (!_providers.TryGetValue(providerType.Value, out var provider))
         {
-            throw new InvalidOperationException($"SMS provider '{providerName}' is not registered.");
+            throw new InvalidOperationException($"SMS provider '{providerType.Value}' is not registered.");
         }
 
-        if (!TryGetProviderOptions(providerName, out var providerOptions))
+        if (!TryGetProviderOptions(providerType.Value, out var providerOptions))
         {
-            throw new InvalidOperationException(
-                $"SMS provider settings for '{providerName}' are missing under MessagingSms:Providers.");
+            throw new InvalidOperationException($"SMS provider settings for '{providerType.Value}' are missing under MessagingSms:Providers.");
         }
 
         var maskedDestination = PhoneDestinationMask.Mask(destination);
         _logger.LogInformation(
             "Sending SMS via {Provider} to {Destination}.",
-            provider.Name,
+            providerType.Value,
             maskedDestination);
 
         try
@@ -69,24 +65,24 @@ public class SmsSenderService : ISmsSenderService
 
             _logger.LogInformation(
                 "SMS sent via {Provider}. MessageId={MessageId}.",
-                provider.Name,
+                providerType.Value,
                 messageId);
 
             return messageId;
         }
         catch (Exception ex) when (ex is not OperationCanceledException and not ArgumentException)
         {
-            _logger.LogError(ex, "Failed to send SMS via {Provider} to {Destination}.", provider.Name, maskedDestination);
+            _logger.LogError(ex, "Failed to send SMS via {Provider} to {Destination}.", providerType.Value, maskedDestination);
             if (ex is InvalidOperationException)
             {
                 throw;
             }
 
-            throw new InvalidOperationException($"Failed to send SMS via '{provider.Name}'.", ex);
+            throw new InvalidOperationException($"Failed to send SMS via '{providerType.Value}'.", ex);
         }
     }
 
-    private string ResolveProviderName(string destination)
+    private SmsProviderEnum? ResolveProviderKind(string destination)
     {
         if (PhoneCountryResolver.TryResolve(destination, out var country) &&
             TryGetCountryProvider(country, out var mapped))
@@ -97,9 +93,9 @@ public class SmsSenderService : ISmsSenderService
         return _options.DefaultProvider;
     }
 
-    private bool TryGetCountryProvider(string country, out string providerName)
+    private bool TryGetCountryProvider(string country, out SmsProviderEnum providerType)
     {
-        providerName = null!;
+        providerType = default;
         if (_options.CountryProviders is null)
         {
             return false;
@@ -107,10 +103,9 @@ public class SmsSenderService : ISmsSenderService
 
         foreach (var pair in _options.CountryProviders)
         {
-            if (string.Equals(pair.Key, country, StringComparison.OrdinalIgnoreCase) &&
-                !string.IsNullOrWhiteSpace(pair.Value))
+            if (string.Equals(pair.Key, country, StringComparison.OrdinalIgnoreCase))
             {
-                providerName = pair.Value;
+                providerType = pair.Value;
                 return true;
             }
         }
@@ -118,7 +113,7 @@ public class SmsSenderService : ISmsSenderService
         return false;
     }
 
-    private bool TryGetProviderOptions(string providerName, out MessagingSmsProviderOptions providerOptions)
+    private bool TryGetProviderOptions(SmsProviderEnum providerType, out MessagingSmsProviderOptions providerOptions)
     {
         providerOptions = null!;
         if (_options.Providers is null)
@@ -126,16 +121,6 @@ public class SmsSenderService : ISmsSenderService
             return false;
         }
 
-        foreach (var pair in _options.Providers)
-        {
-            if (string.Equals(pair.Key, providerName, StringComparison.OrdinalIgnoreCase) &&
-                pair.Value is not null)
-            {
-                providerOptions = pair.Value;
-                return true;
-            }
-        }
-
-        return false;
+        return _options.Providers.TryGetValue(providerType, out providerOptions) && providerOptions is not null;
     }
 }

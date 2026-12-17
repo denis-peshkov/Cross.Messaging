@@ -14,7 +14,12 @@ public interface IEmailSenderService
     /// <param name="body">HTML message body.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A task representing the asynchronous send operation.</returns>
-    Task SendAsync(string toName, string toEmail, string subject, string body, CancellationToken cancellationToken);
+    Task SendAsync(
+        string toName,
+        string toEmail,
+        string subject,
+        string body,
+        CancellationToken cancellationToken);
 
     /// <summary>
     /// Sends an HTML email message.
@@ -26,7 +31,13 @@ public interface IEmailSenderService
     /// <param name="priority">Message priority header value.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A task representing the asynchronous send operation.</returns>
-    Task SendAsync(string toName, string toEmail, string subject, string body, MailPriority priority, CancellationToken cancellationToken);
+    Task SendAsync(
+        string toName,
+        string toEmail,
+        string subject,
+        string body,
+        MailPriority priority,
+        CancellationToken cancellationToken);
 
     /// <summary>
     /// Sends an email with plain-text and HTML alternatives.
@@ -38,7 +49,13 @@ public interface IEmailSenderService
     /// <param name="htmlBody">HTML message body.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A task representing the asynchronous send operation.</returns>
-    Task SendAsync(string toName, string toEmail, string subject, string textBody, string htmlBody, CancellationToken cancellationToken);
+    Task SendAsync(
+        string toName,
+        string toEmail,
+        string subject,
+        string textBody,
+        string htmlBody,
+        CancellationToken cancellationToken);
 
     /// <summary>
     /// Sends an email with plain-text and HTML alternatives.
@@ -51,7 +68,14 @@ public interface IEmailSenderService
     /// <param name="attachments">Optional collection of file attachments.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A task representing the asynchronous send operation.</returns>
-    Task SendAsync(string toName, string toEmail, string subject, string textBody, string htmlBody, IReadOnlyCollection<IFormFile>? attachments, CancellationToken cancellationToken);
+    Task SendAsync(
+        string toName,
+        string toEmail,
+        string subject,
+        string textBody,
+        string htmlBody,
+        IReadOnlyCollection<IFormFile>? attachments,
+        CancellationToken cancellationToken);
 
     /// <summary>
     /// Sends an email with plain-text and HTML alternatives.
@@ -64,7 +88,14 @@ public interface IEmailSenderService
     /// <param name="priority">Message priority header value.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A task representing the asynchronous send operation.</returns>
-    Task SendAsync(string toName, string toEmail, string subject, string textBody, string htmlBody, XMessagePriority priority, CancellationToken cancellationToken);
+    Task SendAsync(
+        string toName,
+        string toEmail,
+        string subject,
+        string textBody,
+        string htmlBody,
+        XMessagePriority priority,
+        CancellationToken cancellationToken);
 
     /// <summary>
     /// Sends an email with plain-text and HTML alternatives.
@@ -78,7 +109,15 @@ public interface IEmailSenderService
     /// <param name="attachments">Optional collection of file attachments.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>A task representing the asynchronous send operation.</returns>
-    Task SendAsync(string toName, string toEmail, string subject, string textBody, string htmlBody, XMessagePriority priority, IReadOnlyCollection<IFormFile> attachments, CancellationToken cancellationToken);
+    Task SendAsync(
+        string toName,
+        string toEmail,
+        string subject,
+        string textBody,
+        string htmlBody,
+        XMessagePriority priority,
+        IReadOnlyCollection<IFormFile> attachments,
+        CancellationToken cancellationToken);
 
     /// <summary>
     /// Sends an email with optional attachments and assigns custom content identifiers.
@@ -96,7 +135,16 @@ public interface IEmailSenderService
     /// A dictionary that contains the effective mapping between content identifiers and file names
     /// for attachments included in the sent message.
     /// </returns>
-    Task<Dictionary<string, string>> SendAsyncWithContentIds(string toName, string toEmail, string subject, string textBody, string htmlBody, XMessagePriority priority, IReadOnlyCollection<IFormFile> attachments, IReadOnlyCollection<KeyValuePair<string, string>> contentIdMap, CancellationToken cancellationToken);
+    Task<Dictionary<string, string>> SendAsyncWithContentIds(
+        string toName,
+        string toEmail,
+        string subject,
+        string textBody,
+        string htmlBody,
+        XMessagePriority priority,
+        IReadOnlyCollection<IFormFile> attachments,
+        IReadOnlyCollection<KeyValuePair<string, string>> contentIdMap,
+        CancellationToken cancellationToken);
 
     /// <summary>
     /// Sends an email with optional attachments and assigns custom content identifiers.
@@ -113,5 +161,13 @@ public interface IEmailSenderService
     /// A dictionary that contains the effective mapping between content identifiers and file names
     /// for attachments included in the sent message.
     /// </returns>
-    Task<Dictionary<string, string>> SendAsyncWithContentIds(string toName, string toEmail, string subject, string textBody, string htmlBody, IReadOnlyCollection<IFormFile> attachments, IReadOnlyCollection<KeyValuePair<string, string>> contentIdMap, CancellationToken cancellationToken);
+    Task<Dictionary<string, string>> SendAsyncWithContentIds(
+        string toName,
+        string toEmail,
+        string subject,
+        string textBody,
+        string htmlBody,
+        IReadOnlyCollection<IFormFile> attachments,
+        IReadOnlyCollection<KeyValuePair<string, string>> contentIdMap,
+        CancellationToken cancellationToken);
 }

@@ -6,7 +6,7 @@ public sealed class SmsSenderServiceTests
     [Test]
     public async Task SendAsync_WhenDestinationEmpty_ThrowsArgumentException()
     {
-        var sut = CreateSut(CreateOptions(), CreateNamedProvider());
+        var sut = CreateSut(CreateOptions(), CreateProvider(SmsProviderEnum.Telnyx));
 
         var act = () => sut.SendAsync(" ", "hello", CancellationToken.None);
 
@@ -16,7 +16,7 @@ public sealed class SmsSenderServiceTests
     [Test]
     public async Task SendAsync_WhenBodyEmpty_ThrowsArgumentException()
     {
-        var sut = CreateSut(CreateOptions(), CreateNamedProvider());
+        var sut = CreateSut(CreateOptions(), CreateProvider(SmsProviderEnum.Telnyx));
 
         var act = () => sut.SendAsync("+15551234567", " ", CancellationToken.None);
 
@@ -27,14 +27,14 @@ public sealed class SmsSenderServiceTests
     public async Task SendAsync_WhenCountryMapped_UsesCountryProvider()
     {
         var provider = new Mock<ISmsProvider>();
-        provider.SetupGet(p => p.Name).Returns("Telnyx");
+        provider.Setup(p => p.GetProviderKind()).Returns(SmsProviderEnum.Telnyx);
         provider
             .Setup(p => p.SendAsync("+380501112233", "hi", It.IsAny<MessagingSmsProviderOptions>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync("id-ua");
 
         var options = CreateOptions();
-        options.DefaultProvider = "Other";
-        options.CountryProviders["UA"] = "Telnyx";
+        options.DefaultProvider = SmsProviderEnum.ProstorSms;
+        options.CountryProviders["UA"] = SmsProviderEnum.Telnyx;
 
         var sut = CreateSut(options, provider.Object);
         var id = await sut.SendAsync("+380501112233", "hi", CancellationToken.None);
@@ -49,15 +49,15 @@ public sealed class SmsSenderServiceTests
     public async Task SendAsync_WhenRoDestination_UsesSmsClubProvider()
     {
         var provider = new Mock<ISmsProvider>();
-        provider.SetupGet(p => p.Name).Returns("SMSClub");
+        provider.Setup(p => p.GetProviderKind()).Returns(SmsProviderEnum.SMSClub);
         provider
             .Setup(p => p.SendAsync("+40721234567", "hi", It.IsAny<MessagingSmsProviderOptions>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync("id-ro");
 
         var options = CreateOptions();
-        options.DefaultProvider = "Telnyx";
-        options.CountryProviders["RO"] = "SMSClub";
-        options.Providers["SMSClub"] = new MessagingSmsProviderOptions
+        options.DefaultProvider = SmsProviderEnum.Telnyx;
+        options.CountryProviders["RO"] = SmsProviderEnum.SMSClub;
+        options.Providers[SmsProviderEnum.SMSClub] = new MessagingSmsProviderOptions
         {
             ApiKey = "TOKEN",
             From = "MySender",
@@ -76,13 +76,13 @@ public sealed class SmsSenderServiceTests
     public async Task SendAsync_WhenCountryNotMapped_UsesDefaultProvider()
     {
         var provider = new Mock<ISmsProvider>();
-        provider.SetupGet(p => p.Name).Returns("Telnyx");
+        provider.Setup(p => p.GetProviderKind()).Returns(SmsProviderEnum.Telnyx);
         provider
             .Setup(p => p.SendAsync(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<MessagingSmsProviderOptions>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync("id-default");
 
         var options = CreateOptions();
-        options.DefaultProvider = "Telnyx";
+        options.DefaultProvider = SmsProviderEnum.Telnyx;
         options.CountryProviders.Clear();
 
         var sut = CreateSut(options, provider.Object);
@@ -95,7 +95,7 @@ public sealed class SmsSenderServiceTests
     public async Task SendAsync_WhenProviderMissing_ThrowsInvalidOperationException()
     {
         var options = CreateOptions();
-        options.DefaultProvider = "Missing";
+        options.DefaultProvider = SmsProviderEnum.Messaggio;
         var sut = CreateSut(options);
 
         var act = () => sut.SendAsync("+15551234567", "hi", CancellationToken.None);
@@ -108,19 +108,19 @@ public sealed class SmsSenderServiceTests
     {
         return new MessagingSmsOptions
         {
-            DefaultProvider = "Telnyx",
-            CountryProviders = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            DefaultProvider = SmsProviderEnum.Telnyx,
+            CountryProviders = new Dictionary<string, SmsProviderEnum>(StringComparer.OrdinalIgnoreCase)
             {
-                ["RO"] = "SMSClub",
+                ["RO"] = SmsProviderEnum.SMSClub,
             },
-            Providers = new Dictionary<string, MessagingSmsProviderOptions>(StringComparer.OrdinalIgnoreCase)
+            Providers = new Dictionary<SmsProviderEnum, MessagingSmsProviderOptions>
             {
-                ["Telnyx"] = new MessagingSmsProviderOptions
+                [SmsProviderEnum.Telnyx] = new MessagingSmsProviderOptions
                 {
                     ApiKey = "KEY",
                     From = "+15550001111",
                 },
-                ["SMSClub"] = new MessagingSmsProviderOptions
+                [SmsProviderEnum.SMSClub] = new MessagingSmsProviderOptions
                 {
                     ApiKey = "TOKEN",
                     From = "MySender",
@@ -129,10 +129,10 @@ public sealed class SmsSenderServiceTests
         };
     }
 
-    private static ISmsProvider CreateNamedProvider(string name = "Telnyx")
+    private static ISmsProvider CreateProvider(SmsProviderEnum providerType)
     {
         var provider = new Mock<ISmsProvider>();
-        provider.SetupGet(p => p.Name).Returns(name);
+        provider.Setup(p => p.GetProviderKind()).Returns(providerType);
         return provider.Object;
     }
 

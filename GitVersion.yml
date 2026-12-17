@@ -16,7 +16,7 @@ commit-message-incrementing: Disabled
 # Fallback when Inherit cannot resolve a parent (direct push / at-tag / merge from develop).
 increment: Patch
 
-next-version: 2.0.0 #
+next-version: 2.5.0 #
 
 # Never treat branch-name digits as a SemVer (release/11.0.0-… must match release/test).
 version-in-branch-pattern: '(?<version>DO_NOT_MATCH_VERSION_IN_BRANCH_NAME)'
@@ -97,7 +97,8 @@ branches:
     pre-release-weight: 40000
 
   feature:
-    regex: ^feature(s)?[/-]
+    # Named capture required — GV6 substitutes only regex groups in label (same as pr{Number}).
+    regex: ^feature(s)?[/-](?<BranchName>.+)
     mode: ContinuousDelivery
     label: '{BranchName}'
     increment: Inherit

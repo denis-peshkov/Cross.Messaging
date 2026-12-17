@@ -27,5 +27,6 @@ public sealed class MessagingSmsOptionsTests
         o.ApiKey.Should().BeNull();
         o.From.Should().BeNull();
         o.MessagingProfileId.Should().BeNull();
+        o.Api.Should().BeNull();
     }
 }

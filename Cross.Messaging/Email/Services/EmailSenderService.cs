@@ -22,12 +22,13 @@ public class EmailSenderService : IEmailSenderService
     /// <inheritdoc />
     public async Task SendAsync(string toName, string toEmail, string subject, string body, CancellationToken cancellationToken)
         => await SendAsync(
-            toName,
-            toEmail,
-            subject,
-            body,
-            MailPriority.Normal,
-            cancellationToken);
+                toName,
+                toEmail,
+                subject,
+                body,
+                MailPriority.Normal,
+                cancellationToken)
+            .ConfigureAwait(false);
 
     /// <inheritdoc />
     public async Task SendAsync(string toName, string toEmail, string subject, string body, MailPriority priority, CancellationToken cancellationToken)
@@ -36,10 +37,12 @@ public class EmailSenderService : IEmailSenderService
         {
             throw new ArgumentException("Recipient email is required.", nameof(toEmail));
         }
+
         if (string.IsNullOrWhiteSpace(subject))
         {
             throw new ArgumentException("Subject is required.", nameof(subject));
         }
+
         if (string.IsNullOrWhiteSpace(body))
         {
             throw new ArgumentException("Body is required.", nameof(body));
@@ -76,53 +79,56 @@ public class EmailSenderService : IEmailSenderService
         AddConfiguredBccRecipients(message);
 
         await EmailSendLogging.RunSendAndLogAsync(
-            async () =>
-            {
+                async () =>
+                {
 #if NETSTANDARD2_1
-                await smtp.SendMailAsync(message);
+                    await smtp.SendMailAsync(message).ConfigureAwait(false);
 #else
-                await smtp.SendMailAsync(message, cancellationToken);
+                    await smtp.SendMailAsync(message, cancellationToken).ConfigureAwait(false);
 #endif
-            },
-            _logger,
-            toEmail
-        );
+                },
+                _logger,
+                toEmail)
+            .ConfigureAwait(false);
     }
 
     /// <inheritdoc />
     public async Task SendAsync(string toName, string toEmail, string subject, string textBody, string htmlBody, CancellationToken cancellationToken)
         => await SendAsync(
-            toName,
-            toEmail,
-            subject,
-            textBody,
-            htmlBody,
-            XMessagePriority.Normal,
-            cancellationToken);
+                toName,
+                toEmail,
+                subject,
+                textBody,
+                htmlBody,
+                XMessagePriority.Normal,
+                cancellationToken)
+            .ConfigureAwait(false);
 
     /// <inheritdoc />
     public async Task SendAsync(string toName, string toEmail, string subject, string textBody, string htmlBody, IReadOnlyCollection<IFormFile>? attachments, CancellationToken cancellationToken)
         => await SendAsync(
-            toName,
-            toEmail,
-            subject,
-            textBody,
-            htmlBody,
-            XMessagePriority.Normal,
-            attachments,
-            cancellationToken);
+                toName,
+                toEmail,
+                subject,
+                textBody,
+                htmlBody,
+                XMessagePriority.Normal,
+                attachments,
+                cancellationToken)
+            .ConfigureAwait(false);
 
     /// <inheritdoc />
     public async Task SendAsync(string toName, string toEmail, string subject, string textBody, string htmlBody, XMessagePriority priority, CancellationToken cancellationToken)
         => await SendAsync(
-            toName,
-            toEmail,
-            subject,
-            textBody,
-            htmlBody,
-            priority,
-            null,
-            cancellationToken);
+                toName,
+                toEmail,
+                subject,
+                textBody,
+                htmlBody,
+                priority,
+                null,
+                cancellationToken)
+            .ConfigureAwait(false);
 
     /// <inheritdoc />
     public async Task SendAsync(string toName, string toEmail, string subject, string textBody, string htmlBody, XMessagePriority priority, IReadOnlyCollection<IFormFile> attachments, CancellationToken cancellationToken)
@@ -131,14 +137,17 @@ public class EmailSenderService : IEmailSenderService
         {
             throw new ArgumentException("Recipient email is required.", nameof(toEmail));
         }
+
         if (string.IsNullOrWhiteSpace(subject))
         {
             throw new ArgumentException("Subject is required.", nameof(subject));
         }
+
         if (string.IsNullOrWhiteSpace(textBody))
         {
             throw new ArgumentException("Text body is required.", nameof(textBody));
         }
+
         if (string.IsNullOrWhiteSpace(htmlBody))
         {
             throw new ArgumentException("HTML body is required.", nameof(htmlBody));
@@ -171,13 +180,16 @@ public class EmailSenderService : IEmailSenderService
                 if (attachment != null && attachment.Length > 0)
                 {
                     // Copy Stream to MemoryStream so MailKit can read it
-                    await using var sourceStream = attachment.OpenReadStream();
-                    var memoryStream = new MemoryStream();
-                    await sourceStream.CopyToAsync(memoryStream, cancellationToken);
-                    memoryStream.Position = 0;
+                    var sourceStream = attachment.OpenReadStream();
+                    await using (sourceStream.ConfigureAwait(false))
+                    {
+                        var memoryStream = new MemoryStream();
+                        await sourceStream.CopyToAsync(memoryStream, cancellationToken).ConfigureAwait(false);
+                        memoryStream.Position = 0;
 
-                    var contentType = ContentType.Parse(attachment.ContentType ?? "application/octet-stream");
-                    await builder.Attachments.AddAsync(attachment.FileName ?? "attachment", memoryStream, contentType, cancellationToken);
+                        var contentType = ContentType.Parse(attachment.ContentType ?? "application/octet-stream");
+                        await builder.Attachments.AddAsync(attachment.FileName ?? "attachment", memoryStream, contentType, cancellationToken).ConfigureAwait(false);
+                    }
                 }
             }
         }
@@ -186,41 +198,42 @@ public class EmailSenderService : IEmailSenderService
         message.Body = builder.ToMessageBody();
 
         using var smtp = CreateMailKitSmtpClient();
-        await smtp.ConnectAsync(_options.SmtpHost, _options.SmtpPort, _options.SecureSocket, cancellationToken);
+        await smtp.ConnectAsync(_options.SmtpHost, _options.SmtpPort, _options.SecureSocket, cancellationToken).ConfigureAwait(false);
         if (smtp.Capabilities.HasFlag(MailKit.Net.Smtp.SmtpCapabilities.Authentication) &&
             !string.IsNullOrWhiteSpace(_options.SmtpLogin) &&
             !string.IsNullOrWhiteSpace(_options.SmtpPassword))
         {
-            await smtp.AuthenticateAsync(_options.SmtpLogin, _options.SmtpPassword, cancellationToken);
+            await smtp.AuthenticateAsync(_options.SmtpLogin, _options.SmtpPassword, cancellationToken).ConfigureAwait(false);
         }
 
         try
         {
             await EmailSendLogging.RunSendAndLogAsync(
-                () => smtp.SendAsync(message, cancellationToken),
-                _logger,
-                toEmail,
-                attachments
-            );
+                    () => smtp.SendAsync(message, cancellationToken),
+                    _logger,
+                    toEmail,
+                    attachments)
+                .ConfigureAwait(false);
         }
         finally
         {
-            await smtp.DisconnectAsync(true, cancellationToken);
+            await smtp.DisconnectAsync(true, cancellationToken).ConfigureAwait(false);
         }
     }
 
     /// <inheritdoc />
     public async Task<Dictionary<string, string>> SendAsyncWithContentIds(string toName, string toEmail, string subject, string textBody, string htmlBody, IReadOnlyCollection<IFormFile>? attachments, IReadOnlyCollection<KeyValuePair<string, string>>? contentIdMap, CancellationToken cancellationToken)
         => await SendAsyncWithContentIds(
-            toName,
-            toEmail,
-            subject,
-            textBody,
-            htmlBody,
-            XMessagePriority.Normal,
-            attachments,
-            contentIdMap,
-            cancellationToken);
+                toName,
+                toEmail,
+                subject,
+                textBody,
+                htmlBody,
+                XMessagePriority.Normal,
+                attachments,
+                contentIdMap,
+                cancellationToken)
+            .ConfigureAwait(false);
 
     /// <inheritdoc />
     public async Task<Dictionary<string, string>> SendAsyncWithContentIds(string toName, string toEmail, string subject, string textBody, string htmlBody, XMessagePriority priority, IReadOnlyCollection<IFormFile> attachments, IReadOnlyCollection<KeyValuePair<string, string>> contentIdMap, CancellationToken cancellationToken)
@@ -229,14 +242,17 @@ public class EmailSenderService : IEmailSenderService
         {
             throw new ArgumentException("Recipient email is required.", nameof(toEmail));
         }
+
         if (string.IsNullOrWhiteSpace(subject))
         {
             throw new ArgumentException("Subject is required.", nameof(subject));
         }
+
         if (string.IsNullOrWhiteSpace(textBody))
         {
             throw new ArgumentException("Text body is required.", nameof(textBody));
         }
+
         if (string.IsNullOrWhiteSpace(htmlBody))
         {
             throw new ArgumentException("HTML body is required.", nameof(htmlBody));
@@ -282,18 +298,21 @@ public class EmailSenderService : IEmailSenderService
                 resultContentIdMap[contentId] = fileName;
 
                 // Copy Stream to MemoryStream so MailKit can read it
-                await using var sourceStream = attachment.OpenReadStream();
-                var memoryStream = new MemoryStream();
-                await sourceStream.CopyToAsync(memoryStream, cancellationToken);
-                memoryStream.Position = 0;
-
-                var contentType = ContentType.Parse(attachment.ContentType ?? "application/octet-stream");
-                var attachmentEntity = await builder.Attachments.AddAsync(fileName, memoryStream, contentType, cancellationToken);
-                attachmentEntity.ContentId = contentId;
-                attachmentEntity.ContentDisposition = new ContentDisposition(ContentDisposition.Attachment)
+                var sourceStream = attachment.OpenReadStream();
+                await using (sourceStream.ConfigureAwait(false))
                 {
-                    FileName = fileName
-                };
+                    var memoryStream = new MemoryStream();
+                    await sourceStream.CopyToAsync(memoryStream, cancellationToken).ConfigureAwait(false);
+                    memoryStream.Position = 0;
+
+                    var contentType = ContentType.Parse(attachment.ContentType ?? "application/octet-stream");
+                    var attachmentEntity = await builder.Attachments.AddAsync(fileName, memoryStream, contentType, cancellationToken).ConfigureAwait(false);
+                    attachmentEntity.ContentId = contentId;
+                    attachmentEntity.ContentDisposition = new ContentDisposition(ContentDisposition.Attachment)
+                    {
+                        FileName = fileName
+                    };
+                }
             }
         }
 
@@ -301,26 +320,26 @@ public class EmailSenderService : IEmailSenderService
         message.Body = builder.ToMessageBody();
 
         using var smtp = CreateMailKitSmtpClient();
-        await smtp.ConnectAsync(_options.SmtpHost, _options.SmtpPort, _options.SecureSocket, cancellationToken);
+        await smtp.ConnectAsync(_options.SmtpHost, _options.SmtpPort, _options.SecureSocket, cancellationToken).ConfigureAwait(false);
         if (smtp.Capabilities.HasFlag(MailKit.Net.Smtp.SmtpCapabilities.Authentication) &&
             !string.IsNullOrWhiteSpace(_options.SmtpLogin) &&
             !string.IsNullOrWhiteSpace(_options.SmtpPassword))
         {
-            await smtp.AuthenticateAsync(_options.SmtpLogin, _options.SmtpPassword, cancellationToken);
+            await smtp.AuthenticateAsync(_options.SmtpLogin, _options.SmtpPassword, cancellationToken).ConfigureAwait(false);
         }
 
         try
         {
             await EmailSendLogging.RunSendAndLogAsync(
-                () => smtp.SendAsync(message, cancellationToken),
-                _logger,
-                toEmail,
-                attachments
-            );
+                    () => smtp.SendAsync(message, cancellationToken),
+                    _logger,
+                    toEmail,
+                    attachments)
+                .ConfigureAwait(false);
         }
         finally
         {
-            await smtp.DisconnectAsync(true, cancellationToken);
+            await smtp.DisconnectAsync(true, cancellationToken).ConfigureAwait(false);
         }
 
         return resultContentIdMap;

@@ -23,6 +23,7 @@ on:
 
 jobs:
   build:
+    name: Build and test
     permissions: # https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#defining-access-for-the-github_token-scopes
       contents: write
       id-token: write
@@ -52,6 +53,7 @@ jobs:
             8.0.x
             9.0.x
             10.0.x
+            11.0.x
 
       - name: Setup NuGet
         uses: NuGet/setup-nuget@v2.0.0
@@ -80,7 +82,7 @@ jobs:
             -p:InformationalVersion="${GitVersion_InformationalVersion}" \
             -p:Company="Denis Peshkov" \
             -p:Product="Cross.Messaging" \
-            -p:Description="Cross.Messaging: helpers and services for sending notifications (email and SMS) and Telegram-related types with DI-friendly configuration." \
+            -p:Description="Cross.Messaging: helpers and services for email and SMS and Telegram with DI-friendly configuration." \
             -p:RepositoryUrl="https://github.com/denis-peshkov/Cross.Messaging.git" \
             -p:RepositoryType=git \
             -p:CLSCompliant=true \
@@ -112,8 +114,8 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
-      - name: Update nuspec version
-        uses: denis-peshkov/update-nuspec-action@v2
+      - name: Update nuspec dependencies
+        uses: denis-peshkov/update-nuspec-action@v3
 
       - name: Nuget Pack
         run: nuget pack Cross.Messaging/config.nuspec -Symbols -Version ${{ env.semVer }}
@@ -145,7 +147,7 @@ jobs:
           git config --global user.email 'denis.peshkov@outlook.com'
           git remote set-url origin https://x-access-token:${{ secrets.TAGTOKEN }}@github.com/${{ github.repository }}
           # Prefer remote tip when present so a partial create+failed-push rerun stays safe.
-          LS_OUT="$(git ls-remote --tags origin "refs/tags/v${{ env.semVer }}" || true)"
+          LS_OUT="$(git ls-remote --tags origin "refs/tags/v${{ env.semVer }}" "refs/tags/v${{ env.semVer }}^{}" || true)"
           if [ -n "${LS_OUT}" ]; then
             # Annotated → peeled ^{} commit; lightweight → tag tip.
             REMOTE="$(printf '%s\n' "${LS_OUT}" | awk '/\^\{\}$/ { print $1; exit }')"

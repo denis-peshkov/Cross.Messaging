@@ -318,7 +318,7 @@ public sealed class EmailSenderServiceIntegrationTests
 
     private static IFormFile BuildFormFile(string? fileName, string? contentType, string payload)
     {
-        var bytes = System.Text.Encoding.UTF8.GetBytes(payload);
+        var bytes = Encoding.UTF8.GetBytes(payload);
         var file = new Mock<IFormFile>();
         file.SetupGet(x => x.FileName).Returns(fileName!);
         file.SetupGet(x => x.ContentType).Returns(contentType!);

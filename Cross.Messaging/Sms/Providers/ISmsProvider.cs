@@ -6,9 +6,10 @@
 public interface ISmsProvider
 {
     /// <summary>
-    /// Provider name used for configuration lookup (for example <c>Telnyx</c>).
+    /// Provider kind used for configuration lookup.
     /// </summary>
-    string Name { get; }
+    /// <returns>Provider kind identifier.</returns>
+    SmsProviderEnum GetProviderKind();
 
     /// <summary>
     /// Sends an SMS message using the given provider settings.
