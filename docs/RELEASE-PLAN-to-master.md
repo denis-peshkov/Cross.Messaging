@@ -10,9 +10,9 @@
 > **Updated:** 2026-12-17
 > **Sources:** `git` `origin/master...HEAD` — **4** commits · **61** files · **+1784 / −308**
 > **Maintenance:** `node .cursor/skills/release-plan/scripts/release-plan-to-master.mjs --write`
-> **Note:** local `origin` URL still points at `Cross.Notification.git`; GitHub canonical repo is [denis-peshkov/Cross.Messaging](https://github.com/denis-peshkov/Cross.Messaging).
+> **Note:** local `origin` → `git@github.com:denis-peshkov/Cross.Messaging.git` (#L2).
 
-**Change summary:** **29** items — ✅ **14** (48%) · 🟨 **6** (21%) · ⬜ **9** (31%) · ❌ **0** (0%)
+**Change summary:** **29** items — ✅ **15** (52%) · 🟨 **5** (17%) · ⬜ **9** (31%) · ❌ **0** (0%)
 
 ---
 
@@ -27,7 +27,7 @@
 | Tests | Part of delta; additional untracked test files not committed |
 | PR | — |
 | CodeRabbit | — (не запускался на эту дельту) |
-| Version-plan open C/H/M/L | Open: **L2** (C0 H0 M0) · see [`RELEASE-PLAN-2.4.2.md`](RELEASE-PLAN-2.4.2.md) |
+| Version-plan open C/H/M/L | **empty** · see [`RELEASE-PLAN-2.4.2.md`](RELEASE-PLAN-2.4.2.md) |
 
 | Area | Files (≈) | Role in release |
 |---|---|---|
@@ -59,7 +59,7 @@
 | # | Item | Status |
 |---|---|---|
 | P1 | Target version agreed (GitVersion / tag `vX.Y.Z`) | 🟨 inferred `2.4.2`; owner may prefer `2.5.0` via `release/*` Minor for breaking surface |
-| P2 | Version plan `docs/RELEASE-PLAN-X.Y.Z.md` filled | ✅ [`RELEASE-PLAN-2.4.2.md`](RELEASE-PLAN-2.4.2.md) (open L1–L2 only) |
+| P2 | Version plan `docs/RELEASE-PLAN-X.Y.Z.md` filled | ✅ [`RELEASE-PLAN-2.4.2.md`](RELEASE-PLAN-2.4.2.md) (open C/H/M/L empty) |
 | P3 | `docs/TO-DO.md` — no unexpected C/H blockers | ✅ open C/H empty; L3 historical CHANGELOG gap only |
 | P4 | Branch policy understood (`CONTRIBUTING.md`) | ✅ owner may target `master`; contributors → `dev` only |
 
@@ -137,7 +137,7 @@
 | R1 | nuspec `../LICENSE` missing | Fixed → `LICENSE.md` (#H1) | ✅ |
 | R2 | Untracked tests | Committed (#H2) | ✅ |
 | R3 | Inline nuspec releaseNotes | Linked CHANGELOG / BREAKING (#M1) | ✅ |
-| R4 | Stale `origin` remote name | Optional `git remote set-url` (#L2) | 🟨 |
+| R4 | Stale `origin` remote name | Fixed → Cross.Messaging (#L2) | ✅ |
 | R5 | Feature volume vs Patch | Owner decide `2.4.2` vs `2.5.0` before tag (#P1) | 🟨 |
 
 ---

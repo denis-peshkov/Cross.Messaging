@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** —
 >
-> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H0 M0 L1.
+> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open C/H/M/L пустые.
 
 **CodeRabbit:**
-- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open: C0 H0 M0 L1.
+- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open C/H/M/L пустые.
 
 **PR:** —
 
@@ -31,10 +31,6 @@
 
 ## Низкий (техдолг / несогласованности)
 
-### L2. Local `origin` still `Cross.Notification.git`
-
-⬜ `git remote get-url origin` → Notification; GitHub канон — Cross.Messaging. Чинить `set-url` (не блокер CI).
-
 ---
 
 ## Принято (осознанный trade-off)
@@ -53,6 +49,7 @@
 
 | # | Суть |
 |---|---|
+| ✅ #L2 origin remote → Cross.Messaging | `git remote set-url origin git@github.com:denis-peshkov/Cross.Messaging.git` |
 | ✅ #L1 GitVersion next-version 2.0.0 floor | dismissed: tags dominate; floor left as-is |
 | ✅ #M1 nuspec releaseNotes → docs links | CHANGELOG.md + BREAKING.md (no inline historical dump) |
 | ✅ #H2 SMS/Telegram provider tests tracked | Provider + Telegram Extensions/Options/Services tests in git |
@@ -83,6 +80,6 @@
 
 ## Приоритет фиксов
 
-1. **L2** — optional: `git remote set-url` → Cross.Messaging.
+_(пусто — open C/H/M/L пустые; backlog → [`TO-DO.md`](TO-DO.md).)_
 
 Кросс-версионный backlog: [`TO-DO.md`](TO-DO.md) (L3: missing CHANGELOG `v2.4.1`).
