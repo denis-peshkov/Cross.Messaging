@@ -11,7 +11,7 @@
     <description>Helpers and services for sending notifications (email, SMS) and Telegram-related types, with DI-friendly configuration.</description>
     <tags>Email SMS Telegram Messaging SMTP MailKit Telnyx Configuration DependencyInjection NetCore</tags>
     <readme>README.md</readme>
-    <license type="file">LICENSE</license>
+    <license type="file">LICENSE.md</license>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <releaseNotes><![CDATA[
 - SMS: added Telnyx and SMSClub providers, country→provider routing from E.164 (e.g. RO→SMSClub), MessagingSms options, and AddSmsSender DI extension.

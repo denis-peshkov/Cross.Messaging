@@ -57,8 +57,7 @@ public sealed class TelnyxSmsProvider : ISmsProvider
 
         if (!response.IsSuccessStatusCode)
         {
-            throw new InvalidOperationException(
-                $"Telnyx SMS send failed with status {(int)response.StatusCode} ({response.StatusCode}). Response: {Truncate(responseBody)}");
+            throw new InvalidOperationException($"Telnyx SMS send failed with status {(int)response.StatusCode} ({response.StatusCode}). Response: {Truncate(responseBody)}");
         }
 
         TelnyxMessageResponse? parsed;

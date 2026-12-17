@@ -48,8 +48,7 @@ public sealed class SmsClubSmsProvider : ISmsProvider
 
         if (!response.IsSuccessStatusCode)
         {
-            throw new InvalidOperationException(
-                $"SMSClub SMS send failed with status {(int)response.StatusCode} ({response.StatusCode}). Response: {Truncate(responseBody)}");
+            throw new InvalidOperationException($"SMSClub SMS send failed with status {(int)response.StatusCode} ({response.StatusCode}). Response: {Truncate(responseBody)}");
         }
 
         SmsClubSendResponse? parsed;
@@ -71,8 +70,7 @@ public sealed class SmsClubSmsProvider : ISmsProvider
         var addInfo = parsed?.SuccessRequest?.AddInfo;
         if (addInfo is not null && addInfo.Count > 0)
         {
-            throw new InvalidOperationException(
-                $"SMSClub SMS send failed: {Truncate(FormatAddInfo(addInfo))}");
+            throw new InvalidOperationException($"SMSClub SMS send failed: {Truncate(FormatAddInfo(addInfo))}");
         }
 
         throw new InvalidOperationException("SMSClub SMS send succeeded but message id is missing.");

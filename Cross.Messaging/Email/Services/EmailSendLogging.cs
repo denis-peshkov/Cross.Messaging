@@ -24,7 +24,7 @@ internal static class EmailSendLogging
 
         try
         {
-            await send();
+            await send().ConfigureAwait(false);
             logger.LogInformation(
                 "Email sent to {Recipient} with {AttachmentCount} attachment(s)",
                 maskedRecipient,

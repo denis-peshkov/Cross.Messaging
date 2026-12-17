@@ -1,4 +1,4 @@
-[![License](https://img.shields.io/github/license/denis-peshkov/Cross.Messaging)](LICENSE)
+[![License](https://img.shields.io/github/license/denis-peshkov/Cross.Messaging)](LICENSE.md)
 [![GitHub Release Date](https://img.shields.io/github/release-date/denis-peshkov/Cross.Messaging?label=released)](https://github.com/denis-peshkov/Cross.Messaging/releases)
 [![NuGetVersion](https://img.shields.io/nuget/v/Cross.Messaging.svg)](https://nuget.org/packages/Cross.Messaging/)
 [![NugetDownloads](https://img.shields.io/nuget/dt/Cross.Messaging.svg)](https://nuget.org/packages/Cross.Messaging/)
@@ -155,6 +155,19 @@ services.AddSmsSender(configuration);
 
 For SMSClub, `ApiKey` is the Bearer token and `From` is the alphanumeric sender name (`src_addr`).
 
+### SMS segment length (SMSClub)
+
+Segment counts are the same across operators. Cyrillic / emoji / other UCS-2 characters shrink capacity sharply versus Latin (GSM-7).
+
+| Parts | Latin characters | Cyrillic characters |
+| --- | --- | --- |
+| 1 | 160 | 70 |
+| 2 | 306 | 134 |
+| 3 | 459 | 201 |
+| 4 | 612 | 268 |
+
+Maximum supported length is **4 parts** (612 Latin / 268 Cyrillic). Prefer **≤ 3 parts**. For OTP, keep the body to **1 segment** (Latin ≤ 160, Cyrillic ≤ 70).
+
 ## Unit tests
 
 Tests use the **Given_When_Then** naming style:
@@ -193,3 +206,7 @@ dotnet test Cross.Messaging.Tests/Cross.Messaging.Tests.csproj \
  --results-directory ./TestResults \
  -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover
 ```
+
+## Release notes
+
+See [docs/CHANGELOG.md](docs/CHANGELOG.md). Breaking changes: [docs/BREAKING.md](docs/BREAKING.md).
