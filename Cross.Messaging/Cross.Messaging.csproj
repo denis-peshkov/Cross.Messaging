@@ -10,84 +10,83 @@
     <Platforms>AnyCPU</Platforms>
     <NoWarn>1701;1702;1591;CS8618;</NoWarn>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <DocumentationFile>bin\$(Configuration)\$(TargetFramework)\$(AssemblyName).xml</DocumentationFile>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)' == 'netstandard2.1'">
-    <MailKit>4.16.0</MailKit>
-    <MicrosoftAspNetCoreHttpAbstractions>2.3.0</MicrosoftAspNetCoreHttpAbstractions>
+    <MailKit>4.18.2</MailKit>
+    <MicrosoftAspNetCoreHttpAbstractions>2.3.15</MicrosoftAspNetCoreHttpAbstractions>
     <MicrosoftExtensionsConfiguration>8.0.0</MicrosoftExtensionsConfiguration>
     <MicrosoftExtensionsDependencyInjectionAbstractions>8.0.2</MicrosoftExtensionsDependencyInjectionAbstractions>
     <MicrosoftExtensionsHttp>8.0.1</MicrosoftExtensionsHttp>
     <MicrosoftExtensionsLoggingAbstractions>8.0.3</MicrosoftExtensionsLoggingAbstractions>
     <MicrosoftExtensionsOptions>8.0.2</MicrosoftExtensionsOptions>
     <MicrosoftExtensionsOptionsConfigurationExtensions>8.0.0</MicrosoftExtensionsOptionsConfigurationExtensions>
-    <SystemTextJson>8.0.5</SystemTextJson>
+    <SystemTextJson>8.0.6</SystemTextJson>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)' == 'net6.0'">
-    <MailKit>4.16.0</MailKit>
-    <MicrosoftAspNetCoreHttpAbstractions>2.3.0</MicrosoftAspNetCoreHttpAbstractions>
+    <MailKit>4.18.2</MailKit>
+    <MicrosoftAspNetCoreHttpAbstractions>2.3.15</MicrosoftAspNetCoreHttpAbstractions>
     <MicrosoftExtensionsConfiguration>8.0.0</MicrosoftExtensionsConfiguration>
     <MicrosoftExtensionsDependencyInjectionAbstractions>8.0.2</MicrosoftExtensionsDependencyInjectionAbstractions>
     <MicrosoftExtensionsHttp>8.0.1</MicrosoftExtensionsHttp>
     <MicrosoftExtensionsLoggingAbstractions>8.0.3</MicrosoftExtensionsLoggingAbstractions>
     <MicrosoftExtensionsOptions>8.0.2</MicrosoftExtensionsOptions>
     <MicrosoftExtensionsOptionsConfigurationExtensions>8.0.0</MicrosoftExtensionsOptionsConfigurationExtensions>
-    <SystemTextJson>8.0.5</SystemTextJson>
+    <SystemTextJson>8.0.6</SystemTextJson>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)' == 'net7.0'">
-    <MailKit>4.16.0</MailKit>
-    <MicrosoftAspNetCoreHttpAbstractions>2.3.0</MicrosoftAspNetCoreHttpAbstractions>
+    <MailKit>4.18.2</MailKit>
+    <MicrosoftAspNetCoreHttpAbstractions>2.3.15</MicrosoftAspNetCoreHttpAbstractions>
     <MicrosoftExtensionsConfiguration>8.0.0</MicrosoftExtensionsConfiguration>
     <MicrosoftExtensionsDependencyInjectionAbstractions>8.0.2</MicrosoftExtensionsDependencyInjectionAbstractions>
     <MicrosoftExtensionsHttp>8.0.1</MicrosoftExtensionsHttp>
     <MicrosoftExtensionsLoggingAbstractions>8.0.3</MicrosoftExtensionsLoggingAbstractions>
     <MicrosoftExtensionsOptions>8.0.2</MicrosoftExtensionsOptions>
     <MicrosoftExtensionsOptionsConfigurationExtensions>8.0.0</MicrosoftExtensionsOptionsConfigurationExtensions>
-    <SystemTextJson>8.0.5</SystemTextJson>
+    <SystemTextJson>8.0.6</SystemTextJson>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)' == 'net8.0'">
-    <MailKit>4.16.0</MailKit>
-    <MicrosoftAspNetCoreHttpAbstractions>2.3.0</MicrosoftAspNetCoreHttpAbstractions>
+    <MailKit>4.18.2</MailKit>
+    <MicrosoftAspNetCoreHttpAbstractions>2.3.15</MicrosoftAspNetCoreHttpAbstractions>
     <MicrosoftExtensionsConfiguration>8.0.0</MicrosoftExtensionsConfiguration>
     <MicrosoftExtensionsDependencyInjectionAbstractions>8.0.2</MicrosoftExtensionsDependencyInjectionAbstractions>
     <MicrosoftExtensionsHttp>8.0.1</MicrosoftExtensionsHttp>
     <MicrosoftExtensionsLoggingAbstractions>8.0.3</MicrosoftExtensionsLoggingAbstractions>
     <MicrosoftExtensionsOptions>8.0.2</MicrosoftExtensionsOptions>
     <MicrosoftExtensionsOptionsConfigurationExtensions>8.0.0</MicrosoftExtensionsOptionsConfigurationExtensions>
-    <SystemTextJson>8.0.5</SystemTextJson>
+    <SystemTextJson>8.0.6</SystemTextJson>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)' == 'net9.0'">
-    <MailKit>4.16.0</MailKit>
-    <MicrosoftAspNetCoreHttpAbstractions>2.3.0</MicrosoftAspNetCoreHttpAbstractions>
-    <MicrosoftExtensionsConfiguration>9.0.15</MicrosoftExtensionsConfiguration>
-    <MicrosoftExtensionsDependencyInjectionAbstractions>9.0.15</MicrosoftExtensionsDependencyInjectionAbstractions>
-    <MicrosoftExtensionsHttp>9.0.15</MicrosoftExtensionsHttp>
-    <MicrosoftExtensionsLoggingAbstractions>9.0.15</MicrosoftExtensionsLoggingAbstractions>
-    <MicrosoftExtensionsOptions>9.0.15</MicrosoftExtensionsOptions>
-    <MicrosoftExtensionsOptionsConfigurationExtensions>9.0.15</MicrosoftExtensionsOptionsConfigurationExtensions>
-    <SystemTextJson>9.0.15</SystemTextJson>
+    <MailKit>4.18.2</MailKit>
+    <MicrosoftAspNetCoreHttpAbstractions>2.3.15</MicrosoftAspNetCoreHttpAbstractions>
+    <MicrosoftExtensionsConfiguration>9.0.23</MicrosoftExtensionsConfiguration>
+    <MicrosoftExtensionsDependencyInjectionAbstractions>9.0.23</MicrosoftExtensionsDependencyInjectionAbstractions>
+    <MicrosoftExtensionsHttp>9.0.23</MicrosoftExtensionsHttp>
+    <MicrosoftExtensionsLoggingAbstractions>9.0.23</MicrosoftExtensionsLoggingAbstractions>
+    <MicrosoftExtensionsOptions>9.0.23</MicrosoftExtensionsOptions>
+    <MicrosoftExtensionsOptionsConfigurationExtensions>9.0.23</MicrosoftExtensionsOptionsConfigurationExtensions>
+    <SystemTextJson>9.0.23</SystemTextJson>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0'">
-    <MailKit>4.16.0</MailKit>
-    <MicrosoftAspNetCoreHttpAbstractions>2.3.0</MicrosoftAspNetCoreHttpAbstractions>
-    <MicrosoftExtensionsConfiguration>10.0.7</MicrosoftExtensionsConfiguration>
-    <MicrosoftExtensionsDependencyInjectionAbstractions>10.0.7</MicrosoftExtensionsDependencyInjectionAbstractions>
-    <MicrosoftExtensionsHttp>10.0.7</MicrosoftExtensionsHttp>
-    <MicrosoftExtensionsLoggingAbstractions>10.0.7</MicrosoftExtensionsLoggingAbstractions>
-    <MicrosoftExtensionsOptions>10.0.7</MicrosoftExtensionsOptions>
-    <MicrosoftExtensionsOptionsConfigurationExtensions>10.0.7</MicrosoftExtensionsOptionsConfigurationExtensions>
-    <SystemTextJson>10.0.7</SystemTextJson>
+    <MailKit>4.18.2</MailKit>
+    <MicrosoftAspNetCoreHttpAbstractions>2.3.15</MicrosoftAspNetCoreHttpAbstractions>
+    <MicrosoftExtensionsConfiguration>10.0.16</MicrosoftExtensionsConfiguration>
+    <MicrosoftExtensionsDependencyInjectionAbstractions>10.0.16</MicrosoftExtensionsDependencyInjectionAbstractions>
+    <MicrosoftExtensionsHttp>10.0.16</MicrosoftExtensionsHttp>
+    <MicrosoftExtensionsLoggingAbstractions>10.0.16</MicrosoftExtensionsLoggingAbstractions>
+    <MicrosoftExtensionsOptions>10.0.16</MicrosoftExtensionsOptions>
+    <MicrosoftExtensionsOptionsConfigurationExtensions>10.0.16</MicrosoftExtensionsOptionsConfigurationExtensions>
+    <SystemTextJson>10.0.16</SystemTextJson>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(TargetFramework)' == 'net11.0'">
-    <MailKit>4.16.0</MailKit>
-    <MicrosoftAspNetCoreHttpAbstractions>2.3.0</MicrosoftAspNetCoreHttpAbstractions>
+    <MailKit>4.18.2</MailKit>
+    <MicrosoftAspNetCoreHttpAbstractions>2.3.15</MicrosoftAspNetCoreHttpAbstractions>
     <MicrosoftExtensionsConfiguration>11.0.1</MicrosoftExtensionsConfiguration>
     <MicrosoftExtensionsDependencyInjectionAbstractions>11.0.1</MicrosoftExtensionsDependencyInjectionAbstractions>
     <MicrosoftExtensionsHttp>11.0.1</MicrosoftExtensionsHttp>
