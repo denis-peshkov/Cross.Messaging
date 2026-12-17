@@ -8,10 +8,10 @@
 >
 > **Предыдущий план:** —
 >
-> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H2 M1 L2.
+> Дельта: `origin/master...HEAD` — **4** коммита · **61** файлов · **+1784 / −308**. Open: C0 H6 M1 L2.
 
 **CodeRabbit:**
-- не запускался.
+- `2026-12-17` · log `.cursor/skills/coderabbit/.cache/cr-dev-vs-origin-master-all-20261217-181802.jsonl` · 5 findings (0 Critical, 5 Major, 0 Minor) → Open: C0 H6 M1 L2.
 
 **PR:** —
 
@@ -22,6 +22,22 @@
 ---
 
 ## Высокий (логика / licensing / auth model)
+
+### H4. ProstorSms Basic auth uses ApiKey with empty password
+
+⬜ `ProstorSmsProvider` encodes `ApiKey + ":"` (password always empty). CR: send documented login+password as one credential; neither side empty — extend options or require `login:password` in `ApiKey` and validate both parts.
+
+### H5. Messaggio ignores body errors on HTTP 2xx
+
+⬜ `MessaggioSmsProvider.SendAsync` returns `string.Empty` after success status without parsing recipients / `message_id` / per-entry errors. Align with `ISmsProvider` return (message id) and throw on recipient error entries.
+
+### H6. Telegram PublishToTelegramChannel return codes inverted
+
+⬜ Docs: `0` both ok · `1` only image · `2` nothing. Current: if picture **succeeds** returns `2`; failure path maps message fail→`1`, ok→`0`. Fix send order/outcomes to match `ITelegramSenderService` contract.
+
+### H7. Telegram SplitToLines drops overflow / wrong limit
+
+⬜ `SendAsync` URL-encodes then `SplitToLines(..., 15000)` — not ≤4096 decoded chars; overflow branch flushes line and **drops** `stringItem` (no carry). Prefer line/word boundaries; split oversized segments; encode per chunk.
 
 ### H1. nuspec packs missing `LICENSE`
 
@@ -88,9 +104,13 @@
 
 ## Приоритет фиксов
 
-1. **H1** — починить pack path `LICENSE` → `LICENSE.md` в nuspec (и `target`, если нужен).
-2. **H2** — закоммитить untracked provider/Telegram tests.
-3. **M1** — `releaseNotes` → ссылки на CHANGELOG / BREAKING.
-4. **L1–L2** — по желанию до/после PR.
+1. **H6** — Telegram `PublishToTelegramChannel` return codes.
+2. **H7** — Telegram `SplitToLines` / 4096 chunking (data loss).
+3. **H4** — ProstorSms Basic login:password credential.
+4. **H5** — Messaggio parse success body / message id.
+5. **H1** — nuspec `LICENSE` → `LICENSE.md`.
+6. **H2** — commit untracked provider/Telegram tests.
+7. **M1** — `releaseNotes` → CHANGELOG / BREAKING links.
+8. **L1–L2** — по желанию до/после PR.
 
 Кросс-версионный backlog: [`TO-DO.md`](TO-DO.md) (L3: missing CHANGELOG `v2.4.1`).
